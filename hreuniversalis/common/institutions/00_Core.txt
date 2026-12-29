@@ -46,7 +46,7 @@ feudalism = {
 
 	embracement_speed = {
 		modifier = {
-			factor = 0.5
+			factor = 0.4
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = FRIENDLY_NEIGHBOR_OR_COAST_PROVINCE_HAS_EMBRACED
@@ -167,7 +167,7 @@ investiture = {
 
 	trade_company_efficiency = 0.1
 	historical_start_date = 1100.1.1
-	historical_start_province = 2708 #Roma
+	historical_start_province = 2708 #Vaticana
 
 	history = {
 		OR = {
@@ -206,30 +206,43 @@ investiture = {
 				is_year = 1172
 				religion_group = christian
 			}
-			AND = {
-				is_year = 1200
-				NOT = { religion_group = christian }
-			}
+			is_year = 1200
 		}
 	}
 
 	can_start = {
 		is_year = 1100
+		feudalism = 100
 		OR = {
-			is_island = no
-			province_id = 112
+			custom_trigger_tooltip = {
+				tooltip = ivestit.tt
+				OR = {
+					has_cardinal = yes
+					NOT = {total_number_of_cardinals= 1}
+				}
+			}
+			province_id = 2708
 		}
 		is_state = yes
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		OR = {
-			development = 15
-			is_capital = yes
-		}
-		religion = catholic
-		owner = {
-			government = theocracy
+			owner = {
+				government = theocracy
+			}
+			AND = {
+				is_year = 1110
+				OR = {
+					development = 15
+					is_capital = yes
+					num_of_times_expanded_infrastructure = 1
+				}
+			}
 		}
 	}
-	start_chance = 5		#in 100 for when a province can_start
+	start_chance = 10		#in 100 for when a province can_start
 	
 	on_start = institution_events.80
 	
@@ -240,7 +253,7 @@ investiture = {
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_investiture
 				any_friendly_coast_border_province = {
@@ -249,7 +262,7 @@ investiture = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_investiture
@@ -299,6 +312,21 @@ investiture = {
 						religion = paulician
 					}
 				}
+			}
+		}
+		modifier = {
+			factor = 5
+			potential = {
+				owner = {
+					OR = {
+						religion = catholic
+						religion = catholique
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_have_cardinal
+				has_cardinal = yes
 			}
 		}
 		modifier = {
@@ -376,217 +404,318 @@ investiture = {
 # 
 #######################################
 
-# maritime_trade = {
+ maritime_trade = {
 
-# 	bonus = {
-# 		ship_power_propagation = 0.1
-# 		naval_tradition_from_trade = 0.1
-# 	}
+ 	bonus = {
+ 		ship_power_propagation = 0.1
+ 		naval_tradition_from_trade = 0.1
+ 	}
 
-# 	trade_company_efficiency = 0.15
-# 	historical_start_date = 1150.1.1
-# 	historical_start_province = 2560 #Genoa
+ 	trade_company_efficiency = 0.15
+	historical_start_date = 1150.1.1
+ 	historical_start_province = 2560 #Genoa
 
-# 	history = {
-# 		OR = {
-# 			AND = {
-# 				is_year = 1150
-# 				owner = {
-# 					has_government_attribute = is_merchant_republic
-# 					capital_scope = {
-# 						OR = {
-# 							superregion = italy_superregion
-# 							superregion = sicily_superregion
-# 						}
-# 					}
-# 				}
-# 			}
-# 			AND = {
-# 				is_year = 1160
-# 				owner = {
-# 					capital_scope = {
-# 						OR = {
-# 							superregion = italy_superregion
-# 							superregion = sicily_superregion
-# 						}
-# 					}
-# 				}
-# 			}
-# 			AND = {
-# 				is_year = 1160
-# 				owner = {
-# 					primary_culture = outremer
-# 				}
-# 			}
-# 		}
-# 	}
+ 	history = {
+ 		OR = {
+ 			AND = {
+ 				is_year = 1150
+ 				owner = {
+ 					has_government_attribute = is_merchant_republic
+ 					capital_scope = {
+ 						OR = {
+ 							superregion = italy_superregion
+ 							superregion = sicily_superregion
+ 						}
+ 					}
+ 				}
+			}
+			AND = {
+				is_year = 1160
+ 				owner = {
+ 					capital_scope = {
+ 						OR = {
+							superregion = italy_superregion
+ 							superregion = sicily_superregion
+ 						}
+ 					}
+					any_owned_province = {
+						OR = {
+							has_port = yes
+							development = 15
+						}
+					}
+ 				}
+ 			}
+			AND = {
+ 				is_year = 1170
+				continent = europe
+				has_port = yes
+				owner = {
+					religion_group = christian
+				}
+ 			}
+			AND = {
+ 				is_year = 1180
+ 				owner = {
+ 					primary_culture = outremer
+ 				}
+ 			}
+			AND = {
+ 				is_year = 1190
+				continent = europe
+				owner = {
+					religion_group = christian
+					NOT = {
+						has_reform = tribal_despotism
+						has_reform = tribal_federation
+						government = native
+					}
+				}
+ 			}
+			AND = {
+ 				is_year = 1200
+				continent = europe
+				owner = {
+					NOT = {
+						has_reform = tribal_despotism
+						has_reform = tribal_federation
+						government = native
+					}
+				}
+			}
+			is_year = 1230
+ 		}
+	}
 
-# 	can_start = {
-# 		is_year = 1150
-# 		is_institution_enabled = investiture
-# 		OR = {
-# 			is_island = no
-# 			province_id = 112
-# 		}
-# 		is_state = yes
-# 		OR = {
-# 			development = 15
-# 			is_capital = yes
-# 		}
-# 		religion = catholic
-# 		owner = {
-# 			home_trade_node = {
-				
-# 			}
-# 		}
-# 		owner = {
-# 			OR = {
-# 				has_government_attribute = is_merchant_republic
-
-# 			}
-# 		}
-# 	}
-# 	start_chance = 5		#in 100 for when a province can_start
+ 	can_start = {
+ 		is_year = 1150
+ 		is_institution_enabled = investiture
+		feudalism = 100
+ 		#OR = {
+			#is_island = no
+			#province_id = 112
+ 		#}
+		has_port = yes
+ 		is_state = yes
+		OR = {
+			is_year = 1180
+			AND = {
+				trade_node_value = 6
+				is_strongest_trade_power = ROOT
+				custom_trigger_tooltip = {
+					tooltip = tooltip_30_percent_trade_share
+					trade_share = {
+						country = ROOT
+						share = 30
+					}
+				}
+			}
+		}
+		OR = {
+			is_year = 1170
+			owner = {
+				government = republic
+				trade_income_percentage = 0.30
+			}
+			owner = {
+				trade_income_percentage = 0.45
+			}
+		}
+		OR = {
+			province_has_center_of_trade_of_level = 2
+			province_has_center_of_trade_of_level = 3
+			AND = {
+				is_year = 1180
+				province_has_center_of_trade_of_level = 1
+			}
+		}
+	}
+			
+ 	start_chance = 10		#in 100 for when a province can_start
 	
-# 	on_start = institution_events.90
+ 	on_start = institution_events.90
 	
-# 	can_embrace = {
-# 		owner = { has_institution = investiture }
-# 	}
+ 	can_embrace = {
+ 		owner = { has_institution = feudalism }
+ 	}
 
-# 	embracement_speed = {
-# 		modifier = {
-# 			scale = yes
-# 			factor = 0.5
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_investiture
-# 				any_friendly_coast_border_province = {
-# 					investiture = 100
-# 				}
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 0.3
-# 			scale = yes
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_any_neighbor_has_embraced_investiture
-# 				any_neighbor_province = {
-# 					NOT = { owned_by = ROOT }
-# 					investiture = 100
-# 				}
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 0.1
-# 			scale = yes
-# 			force_potential = yes
-# 			potential = {
-# 				owner = { has_estate = estate_church }
-# 			}
-# 			custom_trigger_tooltip = {
-# 				tooltip = INVESTITURE_AND_CHURCH
-# 				any_neighbor_province = {
-# 					investiture = 100
-# 				}
-# 				owner = {
-# 					has_estate = estate_church
-# 					estate_loyalty = {
-# 						estate = estate_church
-# 						loyalty = 40
-# 					}
-# 					estate_territory = {
-# 						estate = estate_church
-# 						territory = 30
-# 					}
-# 				}
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			potential = {
-# 				owner = {
-# 					religion_group = christian
-# 				}
-# 			}
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_owner_orthodox
-# 				owner = {
-# 					OR = {
-# 						religion = orthodox
-# 						religion = paulician
-# 					}
-# 				}
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 4
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_owner_theocracy
-# 				owner = { government = theocracy }
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 5
-# 			scale = yes
-# 			potential = {
-# 				owner = {
-# 					is_colonial_nation = yes
-# 				}
-# 			}
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_colonial_overlord_investiture
-# 				OR = {
-# 					has_port = yes
-# 					is_capital = yes
-# 				}
-# 				owner = {
-# 					is_colonial_nation = yes
-# 					overlord = { has_institution = investiture }
-# 				}
-# 			}
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			scale = yes
-# 			potential = {
-# 				owner = {
-# 					has_institution = investiture
-# 				}
-# 			}
-# 			custom_trigger_tooltip = {
-# 				tooltip = tooltip_investiture_embraced
-# 				owner = {
-# 					has_institution = investiture
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	ai_will_do = { 
-# 		factor = 24
+ 	embracement_speed = {
+ 		modifier = {
+ 			scale = yes
+ 			factor = 0.4
+ 			custom_trigger_tooltip = {
+ 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_maritime_trade
+ 				any_friendly_coast_border_province = {
+ 					maritime_trade = 100
+ 				}
+ 			}
+ 		}
+ 		modifier = {
+ 			factor = 0.25
+			scale = yes
+ 			custom_trigger_tooltip = {
+				tooltip = tooltip_any_neighbor_has_embraced_maritime_trade
+ 				any_neighbor_province = {
+ 					NOT = { owned_by = ROOT }
+ 					maritime_trade = 100
+				}
+			}
+		}
+		modifier = {
+			factor = 0.25
+			scale = yes
+			potential = {
+				continent = europe
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_european_port_with_harbour
+				continent = europe
+				has_building = harbour
+			}
+		}
+		modifier = {
+			factor = 0.08
+			scale = yes
+			custom_trigger_tooltip = {
+				tooltip = tooltip_port_inside_a_high_value_node
+				trade_node_value = 6
+				has_port = yes
+			}
+		}
+		modifier = {
+			factor = 0.50
+			potential = {
+				province_has_center_of_trade_of_level = 1
+				NOT = {province_has_center_of_trade_of_level = 2}
+				has_port = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_has_small_port_trade_center
+				province_has_center_of_trade_of_level = 1
+				has_port = yes
+			}
+		}
+		modifier = {
+			factor = 1.50
+			potential = {
+				province_has_center_of_trade_of_level = 1
+				has_port = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_has_large_port_trade_center
+				province_has_center_of_trade_of_level = 2
+				has_port = yes
+			}
+		}
+		modifier = {
+			factor = 10
+			potential = {
+				owner = {
+					government = republic
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_capital_republic_high_trade_income
+				owner = {
+					OR = {
+						trade_income_percentage = 0.30
+						monthly_trade_income = 5
+					}
+					any_owned_province = {
+						has_port = yes
+						is_state = yes
+					}
+				}
+				is_capital = yes
+			}
+		}
 		
-# 		modifier = {
-# 			factor = 0.25
-# 			is_at_war = yes
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			neighbors_tech_discount = 0.1
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			neighbors_tech_discount = 0.2
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			neighbors_tech_discount = 0.3
-# 		}
-# 		modifier = {
-# 			factor = 2
-# 			neighbors_tech_discount = 0.4
-# 		}
-# 	}
-# }
+		modifier = {
+			factor = 5
+			potential = {
+				owner = {
+					NOT = {government = republic}
+					NOT = {government = native}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_capital_non_tribal_high_trade_income
+				owner = {
+					OR = {
+						trade_income_percentage = 0.45
+						monthly_trade_income = 10
+					}
+					any_owned_province = {
+						has_port = yes
+						is_state = yes
+					}
+				}
+				is_capital = yes
+			}
+		}
+			
+ 		modifier = {
+			factor = 5
+ 			scale = yes
+ 			potential = {
+ 				owner = {
+ 					is_colonial_nation = yes
+				}
+			}
+ 			custom_trigger_tooltip = {
+ 				tooltip = tooltip_colonial_overlord_maritime_trade
+ 				OR = {
+ 					has_port = yes
+ 					is_capital = yes
+ 				}
+ 				owner = {
+ 					is_colonial_nation = yes
+ 					overlord = { has_institution = maritime_trade }
+ 				}
+			}
+ 		}
+ 		modifier = {
+ 			factor = 2
+ 			scale = yes
+ 			potential = {
+ 				owner = {
+ 					has_institution = maritime_trade
+				}
+ 			}
+ 			custom_trigger_tooltip = {
+ 				tooltip = tooltip_maritime_trade_embraced
+ 				owner = {
+ 					has_institution = maritime_trade
+				}
+			}
+ 		}
+ 	}
+
+ 	ai_will_do = { 
+ 		factor = 24
+		
+ 		modifier = {
+ 			factor = 0.25
+ 			is_at_war = yes
+ 		}
+ 		modifier = {
+ 			factor = 2
+ 			neighbors_tech_discount = 0.1
+ 		}
+ 		modifier = {
+ 			factor = 2
+ 			neighbors_tech_discount = 0.2
+ 		}
+ 		modifier = {
+ 			factor = 2
+ 			neighbors_tech_discount = 0.3
+ 		}
+ 		modifier = {
+ 			factor = 2
+ 			neighbors_tech_discount = 0.4
+ 		}
+ 	}
+ }
 
 #######################################
 # Universities
@@ -621,19 +750,44 @@ universities = {
 
 	can_start = {
 		is_year = 1200
-		is_institution_enabled = investiture
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		is_institution_enabled = maritime_trade
+		investiture = 100
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			development = 15
 			is_capital = yes
+			num_of_times_expanded_infrastructure = 1
 		}
 		owner = {
 			NOT = { government = native }
 			NOT = { government = tribal }
+		}
+		OR ={
+			owner = {
+				OR = {
+					innovativeness = 25
+					full_idea_group = innovativeness_ideas
+				}
+				OR = {
+					is_ahead_of_time_in_technology = {tech = dip }
+					is_ahead_of_time_in_technology = {tech = adm }
+				}
+			}
+			AND = {
+				is_year = 1210
+				owner = {
+					OR = {
+						is_ahead_of_time_in_technology = {tech = dip }
+						is_ahead_of_time_in_technology = {tech = adm }
+						full_idea_group = innovativeness_ideas
+					}
+				}
+			}
+			is_year = 1220
 		}
 		OR = {
 			superregion = french_superregion
@@ -654,7 +808,7 @@ universities = {
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_universities
 				any_friendly_coast_border_province = {
@@ -663,7 +817,7 @@ universities = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_universities
@@ -694,19 +848,38 @@ universities = {
 					culture = langobardic
 				}
 			}
-			
-			
 		}
+		#modifier = {
+			#factor = 3
+			#custom_trigger_tooltip = {
+				#tooltip = tooltip_philosoper_capital
+				#is_capital = yes
+				#owner = {
+					#employed_advisor = {
+						#type = philosopher
+					#}
+					#adm_tech = 10
+				#}
+			#}
+		#}
 		modifier = {
-			factor = 3
+			factor = 8
+			potential = {
+				owner = {
+					NOT = { government = native }
+					NOT = { government = tribal }
+				}
+			}
 			custom_trigger_tooltip = {
-				tooltip = tooltip_philosoper_capital
+				tooltip = tooltip_innovative
 				is_capital = yes
 				owner = {
-					employed_advisor = {
-						type = philosopher
+					OR = {
+						full_idea_group = innovativeness_ideas
+						innovativeness = 25
 					}
-					adm_tech = 10
+				NOT = { government = native }
+				NOT = { government = tribal }					
 				}
 			}
 		}
@@ -781,8 +954,8 @@ universities = {
 guilds = {
 
 	bonus = {
-		production_efficiency = 0.25
-		build_time = -0.25
+		production_efficiency = 0.10
+		merchants = 1
 	}
 
 	trade_company_efficiency = 0.3
@@ -795,39 +968,57 @@ guilds = {
 				is_year = 1250
 				continent = europe
 			}
-			is_year = 1400
+			is_year = 1300
 		}
 	}
 
 	can_start = {
 		is_year = 1250
 		is_institution_enabled = universities
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		maritime_trade = 100
+		continent = europe
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
+			is_year = 1270
 			province_has_center_of_trade_of_level = 3
 			province_has_center_of_trade_of_level = 2
 		}
 		OR = {
-			province_trade_power = 10
+			development = 15
 			is_capital = yes
+			num_of_times_expanded_infrastructure = 1
 		}
+		OR = {
+			is_year = 1260
+			owner = {
+				OR = {
+					full_idea_group = trade_ideas
+					full_idea_group = economic_ideas
+				}
+				NOT = { government = native }
+				NOT = { government = tribal }
+			}
+		}	
 	}
 	start_chance = 5		#in 100 for when a province can_start
 	
 	on_start = institution_events.75
 	
 	can_embrace = {
-		owner = { has_institution = universities }
+		owner = { 
+			has_institution = maritime_trade 
+			has_institution = investiture
+		}
 	}
 
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_guilds
 				any_friendly_coast_border_province = {
@@ -836,7 +1027,7 @@ guilds = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_guilds
@@ -895,6 +1086,29 @@ guilds = {
 				continent = europe
 			}
 		}
+		
+		modifier = {
+			factor = 8
+			potential = {
+				owner = {
+					NOT = { government = native }
+					NOT = { government = tribal }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = tooltip_capital_has_trade_or_economic_ideas
+				is_capital = yes
+				owner = {
+					OR = {
+						full_idea_group = trade_ideas
+						full_idea_group = economic_ideas
+					}
+					NOT = { government = native }
+					NOT = { government = tribal }
+				}
+			}
+		}
+		
 		modifier = {
 			factor = 5
 			scale = yes
@@ -984,21 +1198,36 @@ chivalry = {
 				is_year = 1300
 				continent = europe
 			}
-			is_year = 1550
+			is_year = 1400
 		}
 	}
 
 	can_start = {
 		is_year = 1300
 		is_institution_enabled = guilds
+		universities = 100
+		continent = europe
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		OR = {
-			is_island = no
-			province_id = 112
-		}
+			owner = {
+				is_great_power = yes
+				army_tradition = 50
+			}
+			AND = {
+				is_year = 1310
+				owner  = {
+					is_great_power = yes
+				}
+			}
+		}	
 		is_state = yes
 		OR = {
 			development = 15
 			is_capital = yes
+			num_of_times_expanded_infrastructure = 1
 		}
 	}
 	start_chance = 5		#in 100 for when a province can_start
@@ -1006,13 +1235,16 @@ chivalry = {
 	on_start = institution_events.76
 	
 	can_embrace = {
-		owner = { has_institution = guilds }
+		owner = { 
+			has_institution = universities 
+			has_institution = maritime_trade
+		}
 	}
 
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_chivalry
 				any_friendly_coast_border_province = {
@@ -1021,7 +1253,7 @@ chivalry = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_chivalry
@@ -1045,14 +1277,26 @@ chivalry = {
 			}
 		}
 		modifier = {
-			factor = 0.2
+			factor = 4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_great_power_nw
+				is_capital = yes
 				owner = {
 					is_great_power = yes
 				}
 			}
 		}
+		
+		modifier = {
+			factor = 2.5
+			custom_trigger_tooltip = {
+				tooltip = tooltip_large_army_tradition
+				owner = {
+					army_tradition = 70
+				}
+			}
+		}
+		
 		modifier = {
 			factor = 5
 			scale = yes
@@ -1130,43 +1374,49 @@ publichealth = {
 	}
 
 	trade_company_efficiency = 0.5
-	historical_start_date = 1350.1.1
+	historical_start_date = 1345.1.1
 	historical_start_province = 1818 #Milan
 
 	history = {
 		OR = {
 			AND = {
 				region = lombardy_region
-				is_year = 1350
+				is_year = 1345
 			}
 			AND = {
-				is_year = 1350
+				is_year = 1345
 				superregion = poland_superregion
 			}
 			AND = {
-				is_year = 1360
+				is_year = 1355
 				continent = europe
 			}
-			is_year = 1550
+			is_year = 1450
 		}
 	}
 
 	can_start = {
 		is_year = 1345
 		is_institution_enabled = chivalry
+		guilds = 100
 		OR = {
 			superregion = poland_superregion
 			superregion = italy_superregion
 		}
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			development = 15
 			is_capital = yes
+			num_of_times_expanded_infrastructure = 1
+		}
+		OR  = {
 			province_has_center_of_trade_of_level = 1
+			province_trade_power = 3
+			is_year = 1350
 		}
 	}
 	start_chance = 5		#in 100 for when a province can_start
@@ -1174,13 +1424,21 @@ publichealth = {
 	on_start = institution_events.77
 	
 	can_embrace = {
-		owner = { has_institution = chivalry }
+		owner = { 
+			OR ={
+				AND ={
+					has_institution = guilds 
+					has_institution = universities
+				}
+				has_disaster = black_death	
+			}
+		}
 	}
 
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_publichealth
 				any_friendly_coast_border_province = {
@@ -1189,7 +1447,7 @@ publichealth = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_publichealth
@@ -1316,12 +1574,16 @@ laytheology = {
 				is_year = 1400
 				continent = europe
 			}
-			is_year = 1620
+			is_year = 1500
 		}
 	}
 
 	can_start = {
 		is_year = 1400
+		OR = { 
+			chivalry = 100
+			is_year = 1410
+		}
 		is_institution_enabled = publichealth
 		superregion = bohemia_superregion
 		custom_trigger_tooltip = {
@@ -1338,6 +1600,12 @@ laytheology = {
 				}
 			}
 		}
+		OR = {
+			development = 15
+			is_capital = yes
+			num_of_times_expanded_infrastructure = 1
+			is_year = 1410
+		}
 		# OR = {
 		# 	development = 15
 		# 	is_capital = yes
@@ -1348,13 +1616,16 @@ laytheology = {
 	on_start = institution_events.78
 	
 	can_embrace = {
-		owner = { has_institution = publichealth }
+		owner = { 
+			has_institution = chivalry 
+			has_institution = Guilds
+		}
 	}
 
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_laytheology
 				any_friendly_coast_border_province = {
@@ -1363,7 +1634,7 @@ laytheology = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_laytheology
@@ -1406,6 +1677,17 @@ laytheology = {
 				}
 			}
 		}
+		
+		modifier = {
+			factor = 3
+			custom_trigger_tooltip = {
+				tooltip = tooltip_has_humanist_ideas
+				owner = {
+					full_idea_group = humanist_ideas
+				}
+			}
+		}
+		
 		modifier = {
 			factor = 5
 			scale = yes
@@ -1492,21 +1774,22 @@ renaissance = {
 				is_year = 1450
 				continent = europe
 			}
-			is_year = 1780
+			is_year = 1550
 		}
 	}
 	
 	can_start = {
 		is_year = 1450
 		is_institution_enabled = laytheology
+		publichealth = 100
 		OR = {
 			superregion = sicily_superregion
 			superregion = italy_superregion
 		}
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			development = 20
@@ -1520,13 +1803,16 @@ renaissance = {
 	on_start = institution_events.2
 	
 	can_embrace = {
-		owner = { has_institution = laytheology }
+		owner = { 
+			has_institution = chivalry
+			has_institution = publichealth
+		}
 	}
 	
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_renaissance
 				any_friendly_coast_border_province = {
@@ -1535,7 +1821,7 @@ renaissance = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_renaissance
@@ -1701,13 +1987,13 @@ new_world_i = {
 	}
 
 	trade_company_efficiency = 0.8
-	historical_start_date = 1500.1.1
+	historical_start_date = 1490.1.1
 	historical_start_province = 1135 #Lisbon
 
 	history = {
 		OR = {
 			AND = {
-				is_year = 1500
+				is_year = 1490
 				continent = europe
 				OR = {
 					owner = { has_idea = quest_for_the_new_world }
@@ -1716,21 +2002,22 @@ new_world_i = {
 				}
 			}
 			AND = {
-				is_year = 1600
+				is_year = 1550
 				continent = europe
 			}
-			is_year = 1700
+			is_year = 1600
 		}
 	}
 	
 	can_start = {
 		is_year = 1490
 		is_institution_enabled = renaissance
+		laytheology = 100
 		has_port = yes
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			province_has_center_of_trade_of_level = 1
@@ -1751,7 +2038,10 @@ new_world_i = {
 	
 	
 	can_embrace = {
-		always = yes
+		owner = {
+			has_institution = guilds 
+			has_institution = laytheology
+		}
 	}
 	
 	embracement_speed = {
@@ -1769,7 +2059,7 @@ new_world_i = {
 		}
 		
 		modifier = {
-			factor = 0.5
+			factor = 0.4
 			scale = yes
 			potential = {
 				has_port = yes
@@ -1920,17 +2210,19 @@ printing_press = {
 				is_year = 1600
 				continent = europe
 			}
+			is_year = 1650
 		}
 	}
 	
 	can_start = {
 		is_year = 1550
 		is_institution_enabled = new_world_i
+		renaissance = 100
 		is_in_capital_area = yes
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			development = 15
@@ -1957,14 +2249,17 @@ printing_press = {
 	
 	
 	can_embrace = {
-		always = yes
+		owner = { 
+			has_institution = renaissance 
+			has_institution = laytheology
+		}
 	}
 
 	
 	embracement_speed = {
 	
 		modifier = {
-			factor = 0.5
+			factor = 0.4
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_printing_press
@@ -2220,10 +2515,11 @@ global_trade = {
 	can_start = {
 		is_year = 1600
 		is_institution_enabled = printing_press
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		new_world_i = 100
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		highest_value_trade_node = yes
 		OR = {
 			province_has_center_of_trade_of_level = 3
@@ -2249,7 +2545,10 @@ global_trade = {
 	
 	
 	can_embrace = {
-		always = yes
+		owner = { 
+			has_institution = renaissance
+			has_institution = new_world_i
+		}
 	}
 
 	
@@ -2336,7 +2635,7 @@ global_trade = {
 		}
 		
 		modifier = {
-			factor = 0.5
+			factor = 0.4
 			scale = yes
 			potential = {
 				has_port = yes
@@ -2471,10 +2770,10 @@ manufactories = {
 		is_year = 1650
 		is_institution_enabled = global_trade
 		is_in_capital_area = yes
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		development = 20
 		printing_press = 100
@@ -2504,13 +2803,16 @@ manufactories = {
 	
 	
 	can_embrace = {
-		always = yes
+		owner = { 
+			has_institution = printing_press 
+			has_institution = new_world_i 
+		}
 	}
 
 	
 	embracement_speed = {
 		modifier = {
-			factor = 0.5
+			factor = 0.4
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_manufactories
@@ -2981,10 +3283,10 @@ enlightenment = {
 		is_year = 1700
 		is_institution_enabled = manufactories
 		is_in_capital_area = yes
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		printing_press = 100
 		global_trade = 100
@@ -3013,7 +3315,10 @@ enlightenment = {
 	
 	
 	can_embrace = {
-		always = yes
+		owner = { 
+			has_institution = printing_press 
+			has_institution = global_trade
+		}
 	}
 
 	
@@ -3325,10 +3630,10 @@ industrialism = {
 	can_start = {
 		is_year = 1750
 		is_institution_enabled = enlightenment
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		manufactories = 100
 		enlightenment = 100
@@ -3389,13 +3694,16 @@ industrialism = {
 	on_start = institution_events.79
 	
 	can_embrace = {
-		owner = { has_institution = enlightenment }
+		owner = { 
+			has_institution = manufactories
+			has_institution = global_trade 
+		}
 	}
 
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_industrialism
 				any_friendly_coast_border_province = {
@@ -3404,7 +3712,7 @@ industrialism = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_industrialism
@@ -3546,11 +3854,12 @@ liberalism = {
 
 	can_start = {
 		is_year = 1800
+		industrialism = 100
 		is_institution_enabled = industrialism
-		OR = {
-			is_island = no
-			province_id = 112
-		}
+		#OR = {
+			#is_island = no
+			#province_id = 112
+		#}
 		is_state = yes
 		OR = {
 			development = 15
@@ -3568,7 +3877,7 @@ liberalism = {
 	embracement_speed = {
 		modifier = {
 			scale = yes
-			factor = 0.5
+			factor = 0.4
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_friendly_coast_border_province_has_embraced_liberalism
 				any_friendly_coast_border_province = {
@@ -3577,7 +3886,7 @@ liberalism = {
 			}
 		}
 		modifier = {
-			factor = 0.3
+			factor = 0.25
 			scale = yes
 			custom_trigger_tooltip = {
 				tooltip = tooltip_any_neighbor_has_embraced_liberalism

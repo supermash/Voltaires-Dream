@@ -437,3 +437,13 @@
  arm_dethrone_turkomans: "Dethrone the Turks"
  desc_arm_dethrone_turkomans: "The Turks are no longer a thorn in our side. We have shattered their armies, and their lands are open for conquest."
  desc_arm_new_anatolian_hegemon: "The Turkish hegemony is a thing of the past, and as their chapter in history is at the end, ours has just begun!"
+ 
+ #Supermash's Modifiers
+ 
+ reduce_min_aut: "We will §GReduce§! our §YMinimum Autonomy§! and §GImprove§! our ability to §YSeize Land§!"
+ remove_min_aut: "We will §GRemove§! our §YMinimum Autonomy§! and §GImprove§! our ability to §YSeize Land§!"
+
+ crusader_purge: "Crusader Purge"
+ desc_crusader_purge: "'Kill them all, god will recognize his own' Deus Vult!"
+ 
+ 

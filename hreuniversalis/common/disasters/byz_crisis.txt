@@ -32,7 +32,7 @@ byz_crisis = {
 	
 	can_stop = {
 		OR = {
-			has_any_disaster = yes
+			#has_any_disaster = yes
 			custom_trigger_tooltip = {
 				tooltip = byz_crisis_stop.tt2
 				NOT = {

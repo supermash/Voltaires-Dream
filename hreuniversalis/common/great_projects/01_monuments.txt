@@ -6932,7 +6932,8 @@ citadel_of_aleppo = { #regional wondez
 			local_defensiveness = 0.33
 			local_manpower_modifier = 0.33
 		}
-		country_modifiers = {}
+		country_modifiers = {
+		}
 		on_upgraded = {}
 	}
 	tier_3 = {

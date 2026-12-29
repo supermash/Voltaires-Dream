@@ -8,6 +8,10 @@ interaction = {
         NOT = { num_of_rebel_armies = 1 }
 		NOT = { num_of_rebel_controlled_provinces = 1 }
 		hidden_trigger = { has_any_estates = yes }
+		if = {
+			limit = { has_country_flag = prevent_sell_titles}
+			NOT = {has_country_flag = prevent_sell_titles}
+		}
     }
     effect = {
 		# if = {
@@ -94,7 +98,7 @@ interaction = {
 	ai_will_do = {
 		factor = 25
 		modifier = {
-			factor = 0
+			factor = 0.05
 			OR = {
 				NOT = { crown_land_share = 25 }
 				AND = {
@@ -116,6 +120,10 @@ interaction = {
 		modifier = {
 			factor = 0
 			NOT = { num_of_loans = 1 }
+			OR = {
+				is_in_deficit = no
+				is_at_war = no
+			}
 		}
 		modifier = {
 			factor = 0.5
@@ -288,9 +296,33 @@ interaction = {
 
     trigger = {
 		hidden_trigger = { has_any_estates = yes }
-        NOT = { crown_land_share = 100 }
+        #NOT = { crown_land_share = 100 }
         NOT = { num_of_rebel_armies = 1 }
 		NOT = { num_of_rebel_controlled_provinces = 1 }
+		#min aut modifier for seizing land
+		if = {
+			limit = {has_country_modifier = min_aut_25_modifier }
+			NOT = { crown_land_share = 50 }
+		}
+		else_if = {
+			limit = {has_country_modifier = min_aut_20_modifier }
+			NOT = { crown_land_share = 60 }
+		}
+		else_if = {
+			limit = {has_country_modifier = min_aut_15_modifier }
+			NOT = { crown_land_share = 70 }
+		}
+		else_if = {
+			limit = {has_country_modifier = min_aut_10_modifier }
+			NOT = { crown_land_share = 80 }
+		}
+		else_if = {
+			limit = {has_country_modifier = min_aut_5_modifier }
+			NOT = { crown_land_share = 90 }
+		}
+		else = {
+			NOT = { crown_land_share = 100 }
+		}
 		#The following if/else_if-statements match those in estate_privileges_and_agendas_events.2.a. If those change, these should too.
 		if = {
 			limit = {

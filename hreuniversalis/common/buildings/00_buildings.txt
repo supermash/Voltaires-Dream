@@ -169,30 +169,55 @@ fort_14th = {
 }
 
 road_network = {
-	cost = 100
+	cost = 75
 	time = 12
 
 	modifier = {
 		trade_value_modifier = 0.1
+		local_institution_spread = 0.05
 	}
 
 	allow_in_gold_provinces = no
 
 	ai_will_do = {
-		factor = 1.5
+		factor = 1
 		modifier = {
 			factor = 0
-			NOT = { province_trade_power = 10 }
+			NOT = { province_trade_power = 1 }
+		}
+		modifier = {
+			factor = 1.5
+			 province_trade_power = 3
+		}
+		modifier = {
+			factor = 3
+			 province_trade_power = 5
 		}
 		modifier = {
 			factor = 100
 			province_trade_power = 15
 		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
 post_office = {
-	cost = 200
+	cost = 150
 	time = 12
 
 	make_obsolete = road_network
@@ -201,18 +226,43 @@ post_office = {
 
 	modifier = {
 		trade_value_modifier = 0.2
+		local_institution_spread = 0.1
 		#trade_goods_size_modifier = 0.2
 	}
 
 	ai_will_do = {
-		factor = 1.5
+		factor = 1
 		modifier = {
 			factor = 0
-			NOT = { province_trade_power = 10 }
+			NOT = { province_trade_power = 1 }
+		}
+		modifier = {
+			factor = 1.5
+			 province_trade_power = 3
+		}
+		modifier = {
+			factor = 3
+			 province_trade_power = 5
 		}
 		modifier = {
 			factor = 100
 			province_trade_power = 15
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
 		}
 	}
 }
@@ -224,7 +274,7 @@ harbour = {
 		has_port = yes
 	}
 	modifier = {
-		naval_forcelimit = 0.5
+		naval_forcelimit = 0.25
 		local_ship_cost = -0.1
 		local_sailors_modifier = 0.25
 		local_has_man_of_war = yes
@@ -233,6 +283,40 @@ harbour = {
 
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 5
+			base_production = 5
+		}
+		modifier = {
+			owner = {
+				OR = {
+					full_idea_group = naval_ideas
+					has_idea_group = maritime_ideas
+					has_idea_group = piracy_ideas
+				}
+			}
+			factor = 1.25
+		}
+		modifier = {
+			factor = 2 # more likely if we have an army close to the force limit
+			FROM = { navy_size_percentage = 0.90 }
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
@@ -240,12 +324,18 @@ armory = {
 	cost = 100
 	time = 12
 	build_trigger = {
-		has_fort_building_trigger = yes
+		OR = {
+			has_fort_building_trigger = yes
+			base_manpower = 4
+			development = 10
+		}
 	}
 	modifier = {
-		local_fort_maintenance_modifier = -0.1
-		local_assault_fort_cost_modifier = 0.2
-		allowed_num_of_buildings = 1
+		#local_fort_maintenance_modifier = -0.1
+		#local_assault_fort_cost_modifier = 0.2
+		#allowed_num_of_buildings = 1
+		land_forcelimit = 0.12
+		regiment_recruit_speed = -0.25
 	}
 
 	on_built = {
@@ -256,7 +346,27 @@ armory = {
 	}
 
 	ai_will_do = {
-		factor = 1
+		factor = 3
+		modifier = {
+			factor = 2 # more likely if we have an army close to the force limit
+			FROM = { army_size_percentage = 0.90 }
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
@@ -276,6 +386,11 @@ college = {
 			is_state = yes
 		}
 		modifier = {
+			factor = 5
+			development = 10
+			is_state = yes
+		}
+		modifier = {
 			factor = 2
 			OR = {
 				has_terrain = grasslands
@@ -286,16 +401,33 @@ college = {
 			factor = 3
 			has_terrain = farmlands
 		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
 customs_house = {
-	cost = 100
+	cost = 75
 	time = 12
 	modifier = {
-		regiment_recruit_speed = -0.25
+		#regiment_recruit_speed = -0.25
 		supply_limit_modifier = 0.20
 		local_monthly_devastation = -0.05
+		local_manpower_modifier = 0.05
 	}
 	on_built = {
 		on_province_medical_building_built_estate_privileges_effect = yes
@@ -307,7 +439,7 @@ customs_house = {
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			factor = 150
+			factor = 5
 			OR = {
 				has_terrain = coastal_desert
 				has_terrain = desert
@@ -316,19 +448,44 @@ customs_house = {
 			}
 		}
 		modifier = {
-			factor = 300
+			factor = 10
 			has_terrain = glacier
+		}
+		modifier = {
+			factor = 5
+			base_manpower = 4
+		}
+		modifier = {
+			factor = 20
+			development = 15
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
 		}
 	}
 }
 
 arsenal = {
-	cost = 200
+	cost = 150
 	time = 12
 	modifier = {
-		regiment_recruit_speed = -0.25
+		#regiment_recruit_speed = -0.25
 		supply_limit_modifier = 0.40
 		local_monthly_devastation = -0.1
+		local_manpower_modifier = 0.1
 	}
 	on_built = {
 		on_province_medical_building_built_estate_privileges_effect = yes
@@ -342,7 +499,7 @@ arsenal = {
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			factor = 150
+			factor = 5
 			OR = {
 				has_terrain = coastal_desert
 				has_terrain = desert
@@ -351,17 +508,41 @@ arsenal = {
 			}
 		}
 		modifier = {
-			factor = 300
+			factor = 10
 			has_terrain = glacier
+		}
+		modifier = {
+			factor = 5
+			base_manpower = 4
+		}
+		modifier = {
+			factor = 20
+			development = 15
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
 		}
 	}
 }
 
 monument = {
-	cost = 100
+	cost = 75
 	time = 12
 	modifier = {
-		local_tax_modifier = 0.05
+		local_tax_modifier = 0.1
 	}
 	on_built = {
 		on_built_tax_building_effect = yes
@@ -459,25 +640,83 @@ monument = {
 
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 10
+			development = 15
+			base_tax = 5
+		}
+		modifier = {
+			factor = 2
+			base_tax = 5
+		}
+		modifier = {
+			factor = 300
+			base_tax = 10
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
 artisan = {
-	cost = 100
+	cost = 75
 	time = 12
 	modifier = {
-		local_production_efficiency = 0.1
+		local_production_efficiency = 0.15
 	}
 
 	allow_in_gold_provinces = no
 
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 10
+			development = 15
+			base_production = 5
+		}
+		modifier = {
+			factor = 2
+			base_production = 5
+		}
+		modifier = {
+			factor = 300
+			base_production = 10
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
 watchman = {
-	cost = 100
+	cost = 75
 	time = 12
 	modifier = {
 		local_governing_cost = -0.1
@@ -602,7 +841,7 @@ workshop = {
 	cost = 150
 	time = 12
 	modifier = {
-		local_production_efficiency = 0.25
+		local_production_efficiency = 0.30
 	}
 
 	on_built = {
@@ -627,6 +866,35 @@ workshop = {
 
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 10
+			development = 15
+			base_production = 5
+		}
+		modifier = {
+			factor = 2
+			base_production = 5
+		}
+		modifier = {
+			factor = 300
+			base_production = 10
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
@@ -634,7 +902,7 @@ temple = {
 	cost = 150
 	time = 12
 	modifier = {
-		local_tax_modifier = 0.1
+		local_tax_modifier = 0.2
 	}
 	on_built = {
 		on_built_tax_building_effect = yes
@@ -785,6 +1053,35 @@ temple = {
 	make_obsolete = monument
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 10
+			development = 15
+			base_tax = 5
+		}
+		modifier = {
+			factor = 2
+			base_tax = 5
+		}
+		modifier = {
+			factor = 300
+			base_tax = 10
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
@@ -919,7 +1216,7 @@ shipyard = {
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			factor = 1.5 # bit more likely if close to the naval force limit
+			factor = 2 # bit more likely if close to the naval force limit
 			FROM = { navy_size_percentage = 0.95 }
 		}
 		modifier = {
@@ -1584,7 +1881,7 @@ cathedral = {
 	time = 12
 	modifier = {
 		local_missionary_strength = 0.03
-		local_tax_modifier = 0.15
+		local_tax_modifier = 0.30
 	}
 	on_built = {
 		on_built_tax_building_effect = yes
@@ -2258,6 +2555,35 @@ counting_house = {
 
 	ai_will_do = {
 		factor = 1
+		modifier = {
+			factor = 10
+			development = 15
+			base_production = 5
+		}
+		modifier = {
+			factor = 2
+			base_production = 5
+		}
+		modifier = {
+			factor = 300
+			base_production = 10
+		}
+		modifier = {
+			factor = 0.75
+			FROM = { num_of_loans = 1 }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { num_of_loans = 2 }
+		}
+		modifier = {
+			factor = 0
+			FROM = { num_of_loans = 3 }
+		}
+		modifier = {
+			factor = 0.5
+			FROM = { is_in_deficit = yes }
+		}
 	}
 }
 
@@ -3073,9 +3399,9 @@ ramparts = {
 		all
 	}
 	
-	#build_trigger = {
-	#	is_flatland = yes
-	#}
+	build_trigger = {
+		has_fort_building_trigger = yes
+	}
 	modifier = {
 		local_hostile_attrition = 1
 		local_defensiveness = 0.15
@@ -3129,8 +3455,28 @@ ramparts = {
 			from = { num_of_loans = 3 }
 		}
 		modifier = {
+			factor = 0.5
+			from = { is_in_deficit = yes }
+		}
+		modifier = {
 			factor = 20
 			has_terrain = mountain
+		}
+		modifier = {
+			factor = 10
+			is_capital = yes
+		}
+		modifier = {
+			factor = 2
+			has_port = yes
+		}
+		modifier = {
+			factor = 10
+			OR = {
+				has_terrain = hills
+				has_terrain = forest
+				has_terrain = marsh
+			}
 		}
 		modifier = {
 			factor = 0

@@ -99,12 +99,16 @@
  cancel_seigneury_desc: "Do you with to break our Seigneury arrangement with §Y[From.GetName]§!?\nThis will cause our [Root.GetStabilityOrPrestigeLoss] to decrease by §R1§! unless the Liberty Desire is §Y100%§!."
  cancel_seigneury_tooltip: "Cancel our Seigneury arrangement."
  call_seigneury_into_wars_title: "Call Seigneury to War"
- call_seigneury_into_wars_desc: "Force §Y[From.GetName]§! to join ALL §Y[Root.GetAdjective]§! wars. §Y[From.GetName]§! will worsen their opinion of §Y[Root.GetName]§! by §R100§!. The opinion loss is reduced by §Y50§! if we can call §Y[From.GetName]§! only into defensive wars."
+ call_seigneury_into_wars_desc: "Force §Y[From.GetName]§! to join ALL §Y[Root.GetAdjective]§! wars. §Y[From.GetName]§! will worsen their opinion of §Y[Root.GetName]§! by §R150§! and we will lose §R5§! of §YLegitimacy§!. The opinion loss is reduced by §Y75§! and the Legitimacy to §Y2§! if we can call §Y[From.GetName]§! only into defensive wars."
  call_seigneury_into_wars_tooltip: "Call the seigneury into our wars."
+ seigneury_join_into_wars_title: "Join our overlord wars"
+ seigneury_join_into_wars_desc: "Join §Y[From.GetName]§! into ALL §Y[From.GetAdjective]§! wars."
+ seigneury_join_into_wars_tooltip: "Join force with our overlord wars."
  converted_seigneury_into_vassal_opinion: "Converted Seigneury into Vassal"
 #Misc
  CONVERT_SEIGNEURY_AFTER_50_YEARS: "- §RYou may only convert a nation which has been your seigneury for at least §Y50§! years.§!"
  LOWER_MIL_TECH: "Our military technology is lower than theirs"
+ NOT_ENOUGH_LEGITIMACY: "§RWe need a Legitimacy of §Y25§! or higher.§!"
 #Associates
  canton: "Associate"
  canton_long_desc: "An associate is a loose subject that improves the republican tradition of its overlord but can fight its own wars and establish its own diplomatic relations. It only joins its liege in wars when called directly to do so."

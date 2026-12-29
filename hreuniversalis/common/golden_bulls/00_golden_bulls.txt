@@ -51,7 +51,7 @@ praeclara_carissimi = {
 immensa_aeterni_dei = {
     modifier = {
         embracement_cost = -0.1
-        global_institution_spread = 0.25
+        institution_spread_from_true_faith = 0.10
     }
     mechanics = {
         cardinals_spread_institution

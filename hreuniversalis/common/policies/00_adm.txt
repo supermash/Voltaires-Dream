@@ -455,7 +455,7 @@ vassal_taxation_policy = {
 		full_idea_group = administrative_ideas
 	}
 
-	vassal_income = 0.2
+	vassal_income = 0.1 #0.2
 	reduced_liberty_desire_on_same_continent = 10
 
 	effect = {}

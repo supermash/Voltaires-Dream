@@ -80,3 +80,23 @@ samosata_prov = {
 	missionaries = 1
 	tolerance_own = 1
 }
+
+crusader_camp = {
+	potential = {
+		normal_or_historical_nations = yes
+	}
+	trigger = {
+		controller = {
+			religion = catholic
+		}
+	}
+	local_defensiveness = 2
+	local_hostile_attrition = 2
+	local_fort_maintenance_modifier = -1
+	local_garrison_size = 1
+	local_assault_fort_ability = -0.75
+	supply_limit_modifier = 1
+	local_monthly_devastation = 1
+	local_unrest = 10
+	picture = "local_defensiveness"
+}

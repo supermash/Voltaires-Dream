@@ -23,7 +23,7 @@ feudalism_reform = {
 	valid_for_nation_designer = yes
 	nation_designer_cost = 0
 	modifiers = {
-		vassal_income = 0.25
+		vassal_income = 0.20 #0.25
 		nobles_influence_modifier = 0.05
 		maratha_exclusive_influence_modifier = 0.05
 		rajput_exclusive_influence_modifier = 0.05
@@ -206,9 +206,10 @@ feudal_france_reform = {
 		nobles_influence_modifier = 0.1
 		diplomats = 1
 		envoy_travel_time = -0.25
-		vassal_income = -0.05
+		vassal_income = -0.1
 		diplomatic_upkeep = -2
 		max_absolutism = -50
+		land_forcelimit = 5
 	}
 
 	custom_attributes = {
@@ -498,7 +499,7 @@ iqta = {
 	legacy_equivalent = iqta_legacy
 	queen = no
 	modifiers = {
-		vassal_income = 0.33
+		vassal_income = 0.25 #0.33
 		global_tax_modifier = 0.05
 	}
 
@@ -3985,7 +3986,7 @@ enforce_privileges_reform = {
 		is_revolutionary = no
 	}
 	modifiers = {
-		global_manpower_modifier = 0.15
+		global_manpower_modifier = 0.10
 		nobles_influence_modifier = 0.1
 		maratha_exclusive_influence_modifier = 0.1
 	}
@@ -3994,6 +3995,20 @@ enforce_privileges_reform = {
 		modifier = {
 			factor = 2
 			NOT = { max_manpower = 22 }
+		}
+		modifier = {
+			factor = 0.25
+			estate_influence = {
+				estate = estate_nobles
+				influence = 70
+			}
+		}
+		modifier = {
+			factor = 0
+			estate_influence = {
+				estate = estate_nobles
+				influence = 85
+			}
 		}
 	}
 }
@@ -4005,7 +4020,7 @@ quash_noble_power_reform = {
 		is_revolutionary = no
 	}
 	modifiers = {
-		global_tax_modifier = 0.15
+		global_tax_modifier = 0.10
 		nobles_influence_modifier = -0.1
 		maratha_exclusive_influence_modifier = -0.1
 		rajput_exclusive_influence_modifier = -0.1
@@ -4015,6 +4030,20 @@ quash_noble_power_reform = {
 		modifier = {
 			factor = 1.5
 			is_in_deficit = yes
+		}
+		modifier = {
+			factor = 1.25
+			estate_influence = {
+				estate = estate_nobles
+				influence = 70
+			}
+		}
+		modifier = {
+			factor = 3
+			estate_influence = {
+				estate = estate_nobles
+				influence = 85
+			}
 		}
 	}
 }
@@ -4047,6 +4076,20 @@ grant_noble_castle_rights_reform = {
 					has_building = fort_18th
 				}
 				value = 5
+			}
+		}
+		modifier = {
+			factor = 0.25
+			estate_influence = {
+				estate = estate_nobles
+				influence = 70
+			}
+		}
+		modifier = {
+			factor = 0
+			estate_influence = {
+				estate = estate_nobles
+				influence = 85
 			}
 		}
 	}
@@ -4093,6 +4136,13 @@ grant_military_command_reform = {
 	}
 	ai = {
 		factor = 1
+		modifier = {
+			factor = 0.25
+			estate_influence = {
+				estate = estate_nobles
+				influence = 70
+			}
+		}
 	}
 }
 

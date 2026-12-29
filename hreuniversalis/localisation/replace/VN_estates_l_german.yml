@@ -1342,3 +1342,5 @@
  desc_rajputs_curtailed_modifier: "We have stripped several prominent Arteshtaran nobles of their ranks. This has not instilled confidence in our Arteshtaran soldiers."
  opinion_rajput_connections: "Arteshtaran Connections"
  opinion_rajput_claims: "Arteshtaran Feud"
+ 
+ estate_church_one_faith_one_culture_gta: "Jede im Besitz befindliche Provinz mit §Y[Root.Religion.GetName]er§! Religion, die sich entweder in der §Y[Root.Culture.GetGroupName]en§! Kulturgruppe befindet oder eine §Yakzeptierte Kultur§! ist, erhält den Modifikator "§YReligiöse Gesellschaft§!", der folgende Auswirkungen hat:\nUnruhe (Lokal): §G-1.00§!\nSteuereinnahmen (Lokal): §G+10.0%§!\nProduktionseffizienz (Lokal): §G+5.0%§!\nRekrutenreserve (Lokal): §G+5.0%§!"

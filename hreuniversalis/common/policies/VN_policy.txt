@@ -1641,7 +1641,7 @@ logistics_diplomatic = {
 	}
 	
 	diplomatic_annexation_cost = -0.15
-	vassal_income = 0.25
+	vassal_income = 0.15 #0.25
 	ai_will_do = {
 		factor = 1
 		modifier = {

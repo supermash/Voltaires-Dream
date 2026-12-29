@@ -1658,7 +1658,7 @@ influence_ideas = {
 	}
 
 	tribute_system = {
-		vassal_income = 0.25
+		vassal_income = 0.2 #0.25
 	}
 	additional_loyalist_recruitment = {
 		reduced_liberty_desire = 15

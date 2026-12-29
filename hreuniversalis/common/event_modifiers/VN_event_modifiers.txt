@@ -28,6 +28,25 @@ canton_overlord = {
 	monthly_eidgenossenschaft_power = 0.01
 }
 
+granary_of_the_mediterranean = {
+	trade_goods_size = 1.0
+}
+#estate modifier
+estate_church_united_faith_and_culture = {
+	local_unrest = -1
+	local_tax_modifier = 0.05
+	local_production_efficiency = 0.10
+	local_manpower_modifier = 0.05
+}
+gov_expanded_temple_rights_mod = {
+	local_unrest = -2
+	local_tax_modifier = 0.20
+}
+papal_sanction_for_church_taxes = {
+	global_tax_modifier = 0.1
+	build_cost = -0.1
+}
+
 #New Disasters
 #Crisis of the 11th Century
 byz_aristocrats_m = {
@@ -524,22 +543,22 @@ estate_church_moorish_tolerance_mod = {
 	local_missionary_strength = -1
 }
 kremnica_gold = {
-	trade_goods_size = 4.0
+	trade_goods_size = 1.0
 }
 cornish_tin_modifier = {
-	trade_goods_size = 5.0
+	trade_goods_size = 2.0
 }
 gotthard_pass_modifier = {
-	trade_goods_size = 5.0
+	trade_goods_size = 2.0
 }
 bernard_pass_modifier = {
-	trade_goods_size = 5.0
+	trade_goods_size = 2.0
 }
 simplon_pass_modifier = {
-	trade_goods_size = 5.0
+	trade_goods_size = 2.0
 }
 las_marismas = {
-	trade_goods_size = 4.0
+	trade_goods_size = 1.0
 }
 fight_for_the_cross_m = {
 	discipline = 0.05
@@ -639,6 +658,7 @@ normanconquestmod = {
 	war_exhaustion = -1
 }
 vn_crusade_transports = {
+	
 	naval_attrition = -1
 	naval_forcelimit = 10
 }
@@ -780,7 +800,7 @@ piracy_controlled_m = {
 	global_ship_trade_power = 0.2
 }
 freeze_peaches = {
-	trade_goods_size = 5.0
+	trade_goods_size = 2.0
 }
 babylonian_captivity = {
 	papal_influence = 5
@@ -1147,6 +1167,83 @@ piety_works_aspect_modifier = {
 	spy_offence = 0.2
 }
 
+#Supermash Modifiers
+min_aut_25_modifier = {
+	min_autonomy = 25
+	all_estate_influence_modifier = 0.2
+	global_autonomy = 0.03
+	monarch_lifespan = -0.25
+}
+
+min_aut_20_modifier = {
+	min_autonomy = 20
+	all_estate_influence_modifier = 0.15
+	global_autonomy = 0.025
+	monarch_lifespan = -0.20
+}
+min_aut_15_modifier = {
+	min_autonomy = 15
+	all_estate_influence_modifier = 0.15
+	global_autonomy = 0.020
+	monarch_lifespan = -0.20
+}
+min_aut_10_modifier = {
+	min_autonomy = 10
+	all_estate_influence_modifier = 0.10
+	global_autonomy = 0.015
+	monarch_lifespan = -0.10
+}
+min_aut_5_modifier = {
+	min_autonomy = 5
+	all_estate_influence_modifier = 0.10
+	global_autonomy = 0.01
+	monarch_lifespan = -0.10
+}
+
+reform_land_owner = {
+	global_unrest = 2
+	all_estate_loyalty_equilibrium = -0.15
+	stability_cost_modifier = 1
+}
+
+accept_sell_land_offer = {
+	all_estate_influence_modifier = 0.10
+	all_estate_loyalty_equilibrium = 0.05
+}
+
+refuse_sell_land_offer = {
+	all_estate_influence_modifier = -0.05
+	all_estate_loyalty_equilibrium = -0.10
+}
+
+crusader_purge = { #modifier for newly jerusalem crusaders
+	global_heathen_missionary_strength = 0.08
+	global_heretic_missionary_strength = 0.04
+	missionary_maintenance_cost = -0.75
+	culture_conversion_cost = -0.75
+	culture_conversion_time = -0.90
+	tolerance_heathen = -4
+	tolerance_heretic = -2
+	tolerance_own = 5
+	num_accepted_cultures = -5
+	development_cost = 1
+	global_monthly_devastation = 0.40
+	global_tax_income = 12
+	stability_cost_to_declare_war = 1
+	relation_with_other_culture = -25
+	relation_with_heathens = -100
+	reverse_relation_with_heathen_religion = -100
+	relation_with_heretics = -40
+	reverse_relation_with_heretic_religion = -40
+	liberty_desire = -10
+	picture = "tolerance_heathen"
+}
+AI_major_crusade_help = {
+	land_forcelimit = 5
+}
+AI_minor_crusade_help = {
+	land_forcelimit = 1
+}
 #Timers
 parias_restored_timer = {}
 cancel_partial_principality_timer = {}

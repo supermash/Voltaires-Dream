@@ -2338,6 +2338,7 @@
  vn_plagues.3.d: "A plague has hit the area of [plague_prov.GetAreaName]!\nPeople in the provinces are dying en masse, and the long road to recovery will no doubt be arduous."
  vn_plagues.3.a: "There is nothing we can do..."
  vn_plagues.3.tt: "§Y[plague_prov.GetName]§! will lose §R-35.0%§! of its §YDevelopment§!.\n\nEvery owned province in §Y[plague_prov.GetAreaName]§! will lose §R-15.0%§! of its §YDevelopment§!."
+ vn_plagues.3bis.tt: "§Y[plague_prov.GetName]§! will lose §R-25.0%§! of its §YDevelopment§!.\n\nEvery owned province in §Y[plague_prov.GetAreaName]§! will lose §R-15.0%§! of its §YDevelopment§!."
  vn_plagues.100.t: "End of the [Root.Owner.GetAdjectiveCap] Plague"
  vn_plagues.100.d: "After some time, the plague that was terrorizing [Root.Owner.GetName] has finally passed, and the long road to recovery will no doubt be arduous."
  vn_plagues.100.a.tt: "All Plague modifiers are removed in the §Y[plague_region.GetName]§! region."
@@ -3015,3 +3016,11 @@
  western_schism.8.c: "We must not apostatize!"
  western_schism.9.d: "The deep devotion of the Avignon Catholiques in Avignon has awakened a desire for an independent state ruled by Popes of the Church. A large part of the population has expressed support for the idea of such an establishment and has now turned to $MONARCH$ for approval."
  western_schism.9.b: "Avignon is rightfully theirs"
+ 
+ #supermash Events
+ 
+ min_aut.2.d: "[Root.Monarch.GetTitle] [Root.Monarch.GetName] stood atop the highest balcony, looking out over a domain that touched the clouds. For generations, the crown had held these vast territories as a symbol of absolute power, but the soil had become a source of silent warfare. The treasury was empty, and the [Root.GovernmentName]’s infrastructure of  was crumbling under the weight of its own geography.\nThe nobility, sensing the [Root.Monarch.GetTitle]'s isolation, gathered with a predatory grace. They did not come with swords, but with ledgers and heavy purses of gold. Their proposal was framed as an act of salvation: they would purchase the royal estates, providing the liquid wealth needed to stabilize the realm.\nThe subtext, however, was a sharpened blade. Without the transaction, the lords made it clear that their banners would remain furled and their taxes uncollected. The [Root.Monarch.GetTitle] was faced with a bitter paradox: to retain the loyalty of the elite and keep the crown, the ruler would have to sell the very earth that gave the title its meaning. To refuse was to remain the largest landowner in a kingdom that would no longer obey."
+ min_aut.2.t: "The Price of Allegiance"
+ min_aut.2.a: "What choice do i have ?"
+ min_aut.2.b: "NO"
+ 

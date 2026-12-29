@@ -2283,6 +2283,7 @@
  vn_plagues.3.d: "Die Pest hat die Region [plague_prov.GetAreaName] getroffen!\nDie Menschen in der Provinzen sterben massenhaft und der lange Weg zur Genesung wird zweifellos mühsam sein."
  vn_plagues.3.a: "Es gibt nichts, was wir tun können..."
  vn_plagues.3.tt: "§Y[plague_prov.GetName]§! verliert §R-35.0%§! §YEntwicklung§!.\n\nJede Provinz in §Y[plague_prov.GetAreaName]§! in unserem Besitz verliert §R-15.0%§! §YEntwicklung§!."
+ vn_plagues.3bis.tt: "§Y[plague_prov.GetName]§! verliert §R-25.0%§! §YEntwicklung§!.\n\nJede Provinz in §Y[plague_prov.GetAreaName]§! in unserem Besitz verliert §R-15.0%§! §YEntwicklung§!."
  vn_prices.1.t: "Sibirischer Walfang"
  vn_prices.1.d: "Nachdem englische und holländische Entdecker auf der Suche nach einer Nordostpassage nördlich von Sibirien in der Nähe von Spitzbergen auf reiche Walpopulationen gestoßen waren, begann eine ausgedehnte und jahrhundertelange Jagd auf die begehrten Tiere. Das gewonnene Fischöl sollte später als wichtiger Rohstoff für die Herstellung von Seifen, Fetten, Salben und Lederpflegemitteln verwendet werden, wodurch ein völlig neuer Industriezweig entstand."
  vn_prices.1.a: "Die Jagd hat begonnen!"
@@ -2947,6 +2948,15 @@
  western_schism.8.c: "Wir dürfen nicht vom Glauben abfallen!"
  western_schism.9.d: "Die tiefe Hingebung der avignonesischen Gegenkatholiken hat den Wunsch nach einem unabhängigen Staat geweckt, der von den Päpsten der Kirche regiert wird. Ein großer Teil der Bevölkerung hat sich für die Idee einer solchen Einrichtung ausgesprochen und sich nun an $MONARCH$ zur Genehmigung gewandt."
  western_schism.9.b: "Avignon gehört rechtmäßig ihnen"
+
+#supermash Events
+
+ min_aut.2.d: "Root.Monarch.GetTitle] [Root.Monarch.GetName] auf dem höchsten Balkon und blickte über ein Herrschaftsgebiet, das bis an die Wolken reichte. Seit Generationen hatte die Krone diese weiten Gebiete als Symbol absoluter Macht gehalten, doch der Boden war zu einer Quelle stiller Kriege geworden. Die Schatzkammer war leer, und die Infrastruktur des [Root.GovernmentName] zerfiel unter der Last der eigenen Geografie.\nDer Adel, der die Isolation des [Root.Monarch.GetTitle] spürte, versammelte sich mit raubtierhafter Eleganz. Sie kamen nicht mit Schwertern, sondern mit Geschäftsbüchern und schweren Beuteln voller Gold. Ihr Vorschlag wurde als Akt der Rettung getarnt: Sie würden die königlichen Ländereien kaufen und so das nötige Barvermögen bereitstellen, um das Reich zu stabilisieren.\nDer Unterton war jedoch eine geschärfte Klinge. Die Herren machten deutlich, dass ihre Banner ohne diese Transaktion eingerollt und ihre Steuern uneingetrieben bleiben würden. Der Monarch sah sich mit einem bitteren Paradoxon konfrontiert: Um die Loyalität der Elite zu sichern und die Krone zu behalten, müsste der Herrscher genau die Erde verkaufen, die dem Titel seine Bedeutung gab. Eine Ablehnung bedeutete, der größte Grundbesitzer in einem Königreich zu bleiben, das nicht länger gehorchte."
+ min_aut.2.t: "Der Preis der Treue"
+ min_aut.2.a: "Welche Wahl habe ich?"
+ min_aut.2.b: "NEIN"
+
+
 #Abbacies
 #Almoravids
 #Anabaptist

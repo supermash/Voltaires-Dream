@@ -99,12 +99,16 @@
  cancel_seigneury_desc: "Möchtet Ihr den Seigneuriestatus von §Y[From.GetName]§! beenden?\nDadurch verlieren wir §R1§! [Root.GetStabilityOrPrestigeLoss], es sei denn, das Freiheitsstreben beträgt §Y100%§!."
  cancel_seigneury_tooltip: "Beendet unsere Seigneurievereinbarung."
  call_seigneury_into_wars_title: "Seigneurie in den Krieg rufen"
- call_seigneury_into_wars_desc: "Zwingt §Y[From.GetName]§! dazu, ALLEN §Y[Root.GetAdjective]en§! Kriegen beizutreten. Die Meinung von §Y[From.GetName]§! über §Y[Root.GetName]§! reduziert sich um §R100§!. Sollten wir §Y[From.GetName]§! nur in Verteidigungskriege rufen können, beträgt der Meinungsverlust lediglich §Y50§!."
+ call_seigneury_into_wars_desc: "Zwingt §Y[From.GetName]§! dazu, ALLEN §Y[Root.GetAdjective]en§! Kriegen beizutreten. Die Meinung von §Y[From.GetName]§! über §Y[Root.GetName]§! reduziert sich um §R150§! und wir werden §R2§! §YLegitimität§! verlieren. Sollten wir §Y[From.GetName]§! nur in Verteidigungskriege rufen können, beträgt der Meinungsverlust lediglich §Y75§! und Legitimität §Y2§!."
  call_seigneury_into_wars_tooltip: "Ruft die Seigneurie in unsere Kriege."
+ seigneury_join_into_wars_title: "An den Kriegen des Lehnsherrn teilnehmen"
+ seigneury_join_into_wars_desc: "Tritt §Y[From.GetName]§! in ALLEN §Y[From.GetAdjective]§! Kriegen bei."
+ seigneury_join_into_wars_tooltip: "Schließt Euch den Kriegen unseres Lehnsherrn an."
  converted_seigneury_into_vassal_opinion: "Konvertierte eine Seigneurie in einen Vasallen"
 #Misc
  CONVERT_SEIGNEURY_AFTER_50_YEARS: "- §RIhr dürft nur Länder annektieren, die mindestens §Y50§! Jahre lang Eure Seigneurie waren.§!"
  LOWER_MIL_TECH: "Unsere Militärtechnologie ist niedriger als ihre"
+ NOT_ENOUGH_LEGITIMACY: "§RWEine Legitimität von mindestens §Y25§! ist erforderlich.§!"
 #Associates
  canton: "Bundesgenosse"
  canton_long_desc: "Ein Bundesgenosse ist ein loser Untertan, der die republikanische Tradition seines Oberherrn verbessert, aber seine eigenen Kriege führen und seine eigenen diplomatischen Beziehungen aufbauen kann. Er schließt sich seinem Lehnsherrn nur dann in Kriegen an, wenn er direkt dazu aufgefordert wird."

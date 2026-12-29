@@ -19,7 +19,7 @@ country_event = {
         		controlled_by = owner
         		owner = {
         			religion_group = muslim
-        			num_of_cities = 8
+        			#num_of_cities = 8
         			is_subject = no
         		}
         	}
@@ -31,8 +31,13 @@ country_event = {
 				capital_scope = { superregion = iberia_superregion }
 			}
 			modifier = {
-				factor = 0.5
+				factor = 2
 				current_age = age_of_crisis
+			}
+			modifier = {
+				factor = 20
+				current_age = age_of_crisis
+				capital_scope = { superregion = iberia_superregion }
 			}
 			modifier = {
 				factor = 0.1
@@ -53,9 +58,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -102,6 +109,10 @@ country_event = {
 				current_age = age_of_crisis
 			}
 			modifier = {
+				factor = 0.5
+				current_age = age_of_holy_wars
+			}
+			modifier = {
 				factor = 5
 				africa_superregion = { owned_by = ROOT }
 			}
@@ -120,9 +131,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -139,6 +152,11 @@ country_event = {
 		name = "vn_crusade_events.1.c"
 		goto = 5022
         trigger = {
+			OR = {
+				has_global_flag = jerusalem_delivered
+				has_global_flag = edessa_delivered
+				started_in = 1098.3.9
+			}
         	5022 = { #Alexandria
         		controlled_by = owner
         		owner = {
@@ -157,6 +175,11 @@ country_event = {
 			modifier = {
 				factor = 0.5
 				current_age = age_of_crisis
+			}
+			modifier = {
+				factor = 3
+				exists = KOJ
+				current_age = age_of_holy_wars
 			}
 			modifier = {
 				factor = 2
@@ -187,9 +210,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -209,17 +234,27 @@ country_event = {
         	4974 = { #Jerusalem
         		controlled_by = owner
         		owner = {
-        			religion_group = muslim
+        			AND = {
+						#religion_group = muslim
+						NOT = { religion = catholic}
+						NOT = { religion = catholique}	
+					}
         			num_of_cities = 8
-        			is_subject = no
+        			#is_subject = no
         		}
         	}
+			NOT = {has_global_flag = jerusalem_delivered}
+			NOT = { started_in = 1099.7.15 }
         }
         ai_chance = {
 			factor = 20
 			modifier = {
 				factor = 0.5
 				current_age = age_of_crisis
+			}
+			modifier = {
+				factor = 500
+				current_age = age_of_holy_wars
 			}
 			modifier = {
 				factor = 0.5
@@ -247,11 +282,13 @@ country_event = {
 					religion = catholic
 					NOT = { tag = ROOT }
 					OR = {
-						is_free_or_tributary_trigger = yes
+						is_free_or_tributary_trigger = yes²
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -271,17 +308,32 @@ country_event = {
         	3660 = { #Edessa
         		controlled_by = owner
         		owner = {
-        			religion_group = muslim
+					AND = {
+						#religion_group = muslim
+						NOT = { religion = catholic}
+						NOT = { religion = catholique}	
+					}
         			num_of_cities = 8
-        			is_subject = no
+        			#is_subject = no
         		}
         	}
+			NOT = { has_global_flag = edessa_delivered }
+			NOT = { started_in = 1098.3.9 }
         }
         ai_chance = {
 			factor = 5
 			modifier = {
 				factor = 0.5
 				current_age = age_of_crisis
+			}
+			modifier = {
+				factor = 50
+				current_age = age_of_holy_wars
+			}
+			modifier = {
+				factor = 500
+				exists = KOJ
+				current_age = age_of_holy_wars
 			}
 			modifier = {
 				factor = 0.5
@@ -311,9 +363,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -330,6 +384,10 @@ country_event = {
 		name = "vn_crusade_events.1.e"
 		goto = 1052
         trigger = {
+			OR = {
+				has_global_flag = constantinople_delivered
+				started_in = 1204.5.16
+			}
         	1052 = { #Nikaia
         		controlled_by = owner
         		owner = {
@@ -342,8 +400,12 @@ country_event = {
         ai_chance = {
         	factor = 10
 			modifier = {
-				factor = 0.5
+				factor = 2
 				current_age = age_of_crisis
+			}
+			modifier = {
+				factor = 10
+				has_global_flag = constantinople_delivered
 			}
       	 	modifier = {
 				factor = 0.5
@@ -387,9 +449,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -406,15 +470,24 @@ country_event = {
 		name = "vn_crusade_events.1.f"
 		goto = 2233
         trigger = {
+			OR = {
+				has_global_flag = jerusalem_delivered
+				has_global_flag = edessa_delivered
+				started_in = 1098.3.9 
+			}
+			NOT = { started_in = 1204.5.16 }
+			
         	2233 = { #Constantinople
         		controlled_by = owner
         		owner = {
-        			religion_group = christian
+        			#religion_group = christian
         			NOT = { religion = catholic }
+					NOT = { religion = catholique}	
         			num_of_cities = 8
-        			is_subject = no
+        			#is_subject = no
         		}
         	}
+			NOT = {has_global_flag = constantinople_delivered}
         }
         ai_chance = {
 			factor = 10
@@ -423,7 +496,7 @@ country_event = {
 				tag = VEN
 			}
 			modifier = {
-				factor = 2
+				factor = 10
 				current_age = age_of_crisis
 			}
 			modifier = {
@@ -460,9 +533,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -524,9 +599,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -584,9 +661,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -652,9 +731,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -675,10 +756,12 @@ country_event = {
         		controlled_by = owner
         		owner = {
         			religion_group = pagan
-        			num_of_cities = 2
+        			#num_of_cities = 2
         			is_subject = no
         		}
         	}
+			NOT = {has_global_flag = danzig_delivered}
+			NOT = { started_in = 1209.1.1 }
         }
         ai_chance = {
 			factor = 10
@@ -696,7 +779,11 @@ country_event = {
 				is_emperor = no
 			}
 			modifier = {
-				factor = 0.5
+				factor = 2
+				current_age = age_of_holy_wars
+			}
+			modifier = {
+				factor = 10
 				current_age = age_of_crisis
 			}
 			modifier = {
@@ -719,9 +806,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -742,10 +831,12 @@ country_event = {
         		controlled_by = owner
         		owner = {
         			religion_group = pagan
-        			num_of_cities = 2
+        			#num_of_cities = 2
         			is_subject = no
         		}
         	}
+			NOT = {has_global_flag = riga_delivered}
+			NOT = { started_in = 1206.1.1 }
         }
         ai_chance = {
 			factor = 10
@@ -759,7 +850,7 @@ country_event = {
 				}
 			}
 			modifier = {
-				factor = 2
+				factor = 5
 				current_age = age_of_crisis
 			}
 			modifier = {
@@ -796,9 +887,11 @@ country_event = {
 					OR = {
 						is_free_or_tributary_trigger = yes
 						is_subject_of_type = appanage
+						is_subject_of_type = seigneury
 					}
-					has_regency = no
-					is_at_war = no
+					#has_regency = no
+					#is_at_war = no
+					is_excommunicated = no
 					OR = {
 						num_of_cities = 2
 						ai = no
@@ -878,28 +971,55 @@ country_event = {
     mean_time_to_happen = { days = 1 }
 
     option = {
+		trigger = {
+			has_regency = no
+			is_at_war = no
+			is_in_coalition = no
+		}
         name = "vn_crusade_events.2.a"
         ai_chance = {
-        	factor = 45
+        	factor = 20
         	modifier = {
-        		factor = 10
+        		factor = 20
         		OR = {
-        			is_emperor = yes
+        			#is_emperor = yes
         			AND = {
-        				tag = VEN
+						OR = {
+							tag = VEN
+							tag = HUN 
+						}
         				has_global_flag = vn_crusade_greece_flag
         			}
         			AND = {
-        				tag = HUN
+						OR = {
+							tag = HUN
+							culture_group = west_slavic
+							culture = prussian
+							culture = pommeranian
+							culture = central_margravian
+						}
         				has_global_flag = vn_crusade_balkans_flag
+						has_global_flag = vn_crusade_wendland_flag
         			}
         			AND = {
-        				tag = SIC
+						OR = {
+							tag = SIC
+							tag = FRA
+							AND = {
+								culture_group = latin
+								num_of_cities = 10
+							}
+						}
         				has_global_flag = vn_crusade_africa_flag
         			}
         			AND = {
-        				tag = ENG
+						OR = {
+							tag = ENG
+							culture_group = magyar
+							culture_group = south_slavic
+						}	
         				has_global_flag = vn_crusade_holy_land_flag
+						has_global_flag = vn_crusade_mesopotamia_flag
         			}
         			AND = {
         				primary_culture = outremer
@@ -910,10 +1030,50 @@ country_event = {
         					has_global_flag = vn_crusade_mesopotamia_flag
         				}
         			}
+					AND = {
+						OR = {
+							culture_group = iberian
+							culture_group = basquegroup
+						}
+        				has_global_flag = vn_crusade_iberia_flag
+        			}
         		}
         	}
+			modifier = {
+				factor = 1.35
+				OR = {
+					has_global_flag = vn_crusade_holy_land_flag
+					has_global_flag = vn_crusade_mesopotamia_flag
+				}
+			}
+			modifier = {
+				factor = 30
+				OR = {
+					has_global_flag = vn_crusade_holy_land_flag
+					has_global_flag = vn_crusade_mesopotamia_flag
+				}
+				OR = {
+					tag = FRA
+					is_emperor = yes
+					AND = {
+						rank = 5
+						num_of_cities = 50
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					tag = FRA
+					is_emperor = yes
+					AND = {
+						rank = 5
+						num_of_cities = 50
+					}
+				}
+			}
         	modifier = {
-        		factor = 4
+        		factor = 1.25
         		num_of_ports = 1
         		OR = {
         			has_global_flag = vn_crusade_africa_flag
@@ -926,7 +1086,10 @@ country_event = {
         	}
         	modifier = {
         		factor = 4
-        		has_reform = crusader_order_reform
+				OR = {
+					has_reform = crusader_order_reform
+					primary_culture = outremer
+				}
         	}
         	modifier = {
         		factor = 2
@@ -948,20 +1111,54 @@ country_event = {
         			has_global_flag = vn_crusade_baltic_flag
         		}
         	}
+			modifier = {
+				factor = 1.25
+				has_opinion = { who = FROM value = 50 } 
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { who = FROM value = 100} 
+			}
+			modifier = {
+				factor = 1.10
+				OR  = {
+					papal_influence = 100
+					invested_papal_influence = 5
+				}
+			}
         	modifier = {
         		factor = 0.5
         		capital_distance = { who = FROM distance = 500 }
         	}
         	modifier = {
-        		factor = 0.5
+        		factor = 0.65
         		NOT = { num_of_cities = 10 }
         	}
-        	modifier = {
+			modifier = {
         		factor = 0.25
-        		NOT = { num_of_cities = 3 }
+        		OR = {
+					AND = {
+						culture_group = celtic
+						NOT = {primary_culture = breton}
+					}
+					culture_group = scandinavian
+					AND = {
+						culture_group = british
+						NOT = {TAG = ASE}
+						NOT = {TAG = ENG}
+					}
+				}
         	}
         	modifier = {
-        		factor = 0.25
+        		factor = 0.35
+        		NOT = { num_of_cities = 3 }
+        	}
+			modifier = {
+        		factor = 0.80
+        		age = age_of_crisis
+        	}
+        	modifier = {
+        		factor = 0.35
         		NOT = { num_of_ports = 1 }
         		OR = {
         			has_global_flag = vn_crusade_africa_flag
@@ -979,16 +1176,22 @@ country_event = {
         			is_rival = FROM
         			is_enemy = FROM
         			AND = {
-        				capital_distance = { who = FROM distance = 1000 }
-        				NOT = { tag = ENG }
+        				capital_distance = { who = FROM distance = 1500 }
         				is_emperor = no
+						NOT = {rank = 5}
+						NOT = {num_of_cities = 50}
         				NOT = { culture_group = french }
         			}
         			NOT = { has_opinion = { who = FROM value = 0 } }
+					ai_attitude = {
+						who = FROM
+						attitude = attitude_hostile
+					}
         		}
         	}
         }
         hidden_effect = { set_country_flag = vn_crusade_committed }
+		set_country_flag = vn_crusade_committed
         FROM = { country_event = { id = vn_crusade_events.7 } }
         tooltip = { 
         	reverse_add_opinion = { who = FROM modifier = opinion_sent_help }
@@ -998,7 +1201,7 @@ country_event = {
     option = {
         name = "vn_crusade_events.4.b"
         ai_chance = {
-        	factor = 10
+        	factor = 15
         	modifier = {
         		factor = 0
         		OR = {
@@ -1006,8 +1209,31 @@ country_event = {
 					is_in_deficit = yes
 					NOT = { years_of_income = 0.1 }
 					NOT = { has_opinion = { who = FROM value = 0 } }
+					ai_attitude = {
+						who = FROM
+						attitude = attitude_hostile
+					}
         		}
         	}
+			modifier = {
+				factor = 1.25
+				has_opinion = { who = FROM value = 50 } 
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { who = FROM value = 100} 
+			}
+			modifier = {
+				factor = 1.10
+				OR  = {
+					papal_influence = 100
+					invested_papal_influence = 5
+				}
+			}
+			modifier = {
+				factor = 0.25
+				is_at_war = yes
+			}
         }
         add_papal_influence = 5
         add_years_of_income = -0.1
@@ -1016,14 +1242,37 @@ country_event = {
     option = {
         name = "vn_crusade_events.4.c"
         ai_chance = {
-        	factor = 10
+        	factor = 15
         	modifier = {
         		factor = 0
         		OR = {
         			NOT = { manpower_percentage = 0.1 }
         			NOT = { has_opinion = { who = FROM value = 0 } }
+					ai_attitude = {
+						who = FROM
+						attitude = attitude_hostile
+					}
         		}
         	}
+			modifier = {
+				factor = 1.25
+				has_opinion = { who = FROM value = 50 } 
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { who = FROM value = 100} 
+			}
+			modifier = {
+				factor = 1.10
+				OR  = {
+					papal_influence = 100
+					invested_papal_influence = 5
+				}
+			}
+			modifier = {
+				factor = 0.25
+				is_at_war = yes
+			}
         }
         add_papal_influence = 5
         add_yearly_manpower = -0.1
@@ -1032,23 +1281,40 @@ country_event = {
 	option = {
         name = "vn_crusade_events.4.dd"
         ai_chance = {
-			factor = 5
+			factor = 10
 			modifier = {
         		factor = 0
         		OR = {
         			is_bankrupt = yes
 					is_in_deficit = yes
 					NOT = { years_of_income = 0.1 }
-					NOT = { has_opinion = { who = FROM value = 0 } }
+					NOT = { manpower_percentage = 0.1 }
+					NOT = { has_opinion = { who = FROM value = 0 } }	
+					ai_attitude = {
+						who = FROM
+						attitude = attitude_hostile
+					}
         		}
         	}
-        	modifier = {
-        		factor = 0
-        		OR = {
-        			NOT = { manpower_percentage = 0.1 }
-        			NOT = { has_opinion = { who = FROM value = 0 } }
-        		}
-        	}
+			modifier = {
+				factor = 1.25
+				has_opinion = { who = FROM value = 50 } 
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { who = FROM value = 100} 
+			}
+			modifier = {
+				factor = 1.10
+				OR  = {
+					papal_influence = 100
+					invested_papal_influence = 5
+				}
+			}
+			modifier = {
+				factor = 0.10
+				is_at_war = yes
+			}
         }
 		add_papal_influence = 10
 		add_years_of_income = -0.1
@@ -1060,7 +1326,56 @@ country_event = {
 	}
     option = {
         name = "vn_crusade_events.2.b"
-        ai_chance = { factor = 30 }
+        ai_chance = { 
+			factor = 30
+			modifier = {
+				factor = 15
+				OR = {
+					is_bankrupt = yes
+					NOT = {stability = 0}
+					has_disaster = yes
+				}
+			}
+			modifier = {
+				factor = 1.5
+				num_of_loans = 3
+			}
+			modifier = {
+				factor = 3
+				num_of_loans = 10
+			}
+			modifier = {
+				factor = 1.5
+				NOT = { manpower_percentage = 0.50}
+			}
+			modifier = {
+				factor = 3
+				NOT = { manpower_percentage = 0.1}
+			}
+			modifier = {
+				factor = 1.25
+				war_exhaustion = 5
+			}
+			modifier = {
+				factor = 1.25
+				num_of_revolts = 1
+			}
+			modifier = {
+				factor = 0.75
+				has_opinion = { who = FROM value = 50 } 
+			}
+			modifier = {
+				factor = 0.5
+				has_opinion = { who = FROM value = 100} 
+			}
+			modifier = {
+				factor = 0.90
+				OR  = {
+					papal_influence = 100
+					invested_papal_influence = 5
+				}
+			}
+		}
         add_papal_influence = -5
     }
 }
@@ -1244,7 +1559,8 @@ country_event = {
         		religion = catholic
         		has_dlc = "Emperor"
         	}
-        	add_curia_treasury = 50
+        	add_curia_treasury = 25
+			add_years_of_income = 0.05
         }
         else_if = {
         	limit = {
@@ -1424,6 +1740,19 @@ country_event = {
         		form_coalition_against = FROM
         		clr_country_flag = vn_crusade_committed
         	}
+			if = {
+				limit = { 
+					OR =  {
+						has_global_flag = vn_crusade_holy_land_flag
+						has_global_flag = vn_crusade_mesopotamia_flag
+					}
+				}
+				country_event = {
+					id = vn_crusade_events.18
+					days = 40
+					random = 20
+				}
+			}
     		clr_global_flag = vn_crusade_iberia_flag
     		clr_global_flag = vn_crusade_africa_flag
     		clr_global_flag = vn_crusade_egypt_flag
@@ -1466,15 +1795,23 @@ country_event = {
 		4974 = { # Jerusalem
 			owned_by = ROOT
 			controller = {
-				is_in_war = { casus_belli = cb_grand_crusade }
-				religion_group = christian
+				is_in_war = { 
+					OR = {
+						casus_belli = cb_grand_heretic 
+						casus_belli = cb_grand_crusade
+					}
+					defender_leader = ROOT
+				}
+				religion = catholic
 			}
 		}
 		is_in_war = {
-            defender_leader = ROOT
-        	casus_belli = cb_grand_crusade
-        }
-        religion_group = muslim
+			defender_leader = ROOT
+			OR  = {
+				casus_belli = cb_grand_heretic
+				casus_belli = cb_grand_crusade
+			}
+		}
 		NOT = { started_in = 1099.7.15 }
 		NOT = { exists = KOJ }
 		NOT = { has_global_flag = jerusalem_delivered }
@@ -1534,7 +1871,7 @@ country_event = {
 	}
 }
 
-#Frankokratia
+#Latin empire
 country_event = {
 	id = vn_crusade_events.10
 	title = vn_crusade_events.10.t
@@ -1545,17 +1882,25 @@ country_event = {
 	major = yes
 	trigger = {
 		2233 = { # Constantinople
-			owned_by = BYZ
+			owned_by = ROOT
 			controller = {
-				is_in_war = { casus_belli = cb_grand_heretic }
+				is_in_war = { 
+					OR = {
+						casus_belli = cb_grand_heretic
+						casus_belli = cb_grand_crusade
+					}
+					defender_leader = ROOT
+				}
 				religion = catholic
 			}
 		}
-		is_in_war = {
-            defender_leader = BYZ
-        	casus_belli = cb_grand_heretic
-        }
-        tag = BYZ
+		is_in_war = { 
+			defender_leader = ROOT
+			OR = {
+				casus_belli = cb_grand_heretic
+				casus_belli = cb_grand_crusade
+			}
+		}
         #ai = yes
 		NOT = { started_in = 1204.5.16 }
 		NOT = { exists = LAE }
@@ -1663,7 +2008,6 @@ country_event = {
 			attackers = ROOT
 		}
 		NOT = { has_country_modifier = vn_crusade_transports }
-		NOT = { has_country_modifier = vn_crusade_transports }
 		any_country = {
 			defensive_war_with = ROOT
 			NOT = { capital_scope = { continent = europe } }
@@ -1678,7 +2022,13 @@ country_event = {
 			factor = 1
 			modifier = {
 				factor = 0
-				num_of_transport = 20
+				OR = {
+					num_of_transport = 15
+					AND = {
+						navy_size_percentage = 1
+						NOT = {naval_forcelimit = 12}
+					}
+				}
 			}
 		}
         if = {
@@ -1709,7 +2059,16 @@ country_event = {
 			factor = 1
 			modifier = {
 				factor = 0
-				NOT = { num_of_transport = 20 }
+				OR = {
+					AND = {
+						NOT ={navy_size_percentage = 1}
+						NOT = {naval_forcelimit = 12}
+					}
+					AND = {
+						NOT = {num_of_transport = 15}
+						naval_forcelimit = 12
+					}
+				}
 			}
 		}
         add_papal_influence = 1
@@ -1719,7 +2078,7 @@ country_event = {
 		}
     }
 }
-
+#Teutonic order
 country_event = {
 	id = vn_crusade_events.12
 	title = vn_crusade_events.12.t
@@ -1795,7 +2154,7 @@ country_event = {
         		cede_province = TEU
 			}
         	TEU = {
-        		set_government_rank = 3
+        		set_government_rank = 4
         		change_government = theocracy
 				add_government_reform = crusader_order_reform
         		set_capital = 402
@@ -1873,7 +2232,7 @@ country_event = {
 		}
 	}
 }
-
+#Livonnian order
 country_event = {
 	id = vn_crusade_events.13
 	title = vn_crusade_events.13.t
@@ -1951,7 +2310,7 @@ country_event = {
         		cede_province = LIV
 			}
         	LIV = {
-        		set_government_rank = 3
+        		set_government_rank = 4
         		change_government = theocracy
 				add_government_reform = crusader_order_reform
         		set_capital = 5793
@@ -2023,15 +2382,22 @@ country_event = {
 		3660 = { # Edessa
 			owned_by = ROOT
 			controller = {
-				is_in_war = { casus_belli = cb_grand_crusade }
-				religion_group = christian
+				is_in_war = { 
+					OR = {
+						casus_belli = cb_grand_heretic 
+						casus_belli = cb_grand_crusade
+					}
+				}
+				religion = catholic
+			}
+			is_in_war = {
+				defender_leader = ROOT
+				OR  = {
+					casus_belli = cb_grand_heretic
+					casus_belli = cb_grand_crusade
+				}
 			}
 		}
-		is_in_war = {
-            defender_leader = ROOT
-        	casus_belli = cb_grand_crusade
-        }
-        religion_group = muslim
 		NOT = { started_in = 1098.3.9 }
 		NOT = { exists = EDE }
 		NOT = { has_global_flag = edessa_delivered }
@@ -2069,9 +2435,63 @@ country_event = {
         hidden_effect = {
         	3660 = {
         		add_core = EDE
-        		cede_province = EDE
+        		#cede_province = EDE
+				change_religion = catholic
+				change_culture = outremer
         	}
-        	3664 = {
+			3660 = { owner = { release = EDE}}
+        	EDE = {
+        		change_government = monarchy
+				add_government_reform = feudalism_reform
+				change_religion = catholic
+				change_primary_culture = outremer
+				change_technology_group = western
+        		set_capital = 3660
+				#add_accepted_culture = al_suryah_arabic
+				#add_accepted_culture = armenian
+				add_stability = 2
+				add_country_modifier = {
+					name =  crusader_purge
+					duration = 7300 #20 years
+				}
+				add_country_modifier = {
+					name =  AI_minor_crusade_help
+					duration = 10950 #30 years
+				}
+				set_estate_privilege = estate_church_one_faith_one_culture
+				set_estate_privilege = estate_church_enforced_one_faith
+				set_estate_privilege = estate_church_for_the_faith	
+				add_adm_power = 350
+				add_dip_power = 600
+				add_mil_power = 350
+				add_manpower = 10
+				add_treasury = 350
+				add_prestige = 40
+				set_government_rank = 4
+				if = {
+					limit = { exists = KOJ}
+					KOJ = {
+						create_subject = {
+							subject_type = seigneury
+							subject = PREV
+						}
+					}
+				}
+				remove_heir = { allow_new_heir = no }
+				define_ruler = {
+					dynasty = "van Vlaanderen"
+					adm = 4
+					dip = 3
+					mil = 3
+				}
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 0.8
+						cavalry = 0.2
+					}
+				}
+			}
+			3664 = {
         		add_core = EDE
         		cede_province = EDE
         	}
@@ -2101,32 +2521,61 @@ country_event = {
         		add_core = EDE
         		cede_province = EDE
         	}
-        	EDE = {
-        		change_government = monarchy
-				add_government_reform = feudalism_reform
-				change_religion = catholic
-				change_primary_culture = outremer
-				change_technology_group = western
-        		set_capital = 3660
-				add_accepted_culture = al_suryah_arabic
-				add_accepted_culture = armenian
-				add_stability = 3
-				remove_heir = { allow_new_heir = no }
-				define_ruler = {
-					dynasty = "van Vlaanderen"
-					adm = 4
-					dip = 3
-					mil = 3
-				}
-				capital_scope = {
-					build_to_forcelimit = {
-						infantry = 0.8
-						cavalry = 0.2
-					}
-				}
-        	}
+			add_truce = EDE
         	if = {
         		limit = { NOT = { exists = ATC } }
+				3053 = {	
+					change_culture = outremer
+					change_religion = catholic
+					add_core = ATC
+				}
+				3053 = {owner = {release = ATC}}
+				ATC = {
+        			set_capital = 3053
+        			#add_accepted_culture = al_suryah_arabic
+					change_government = monarchy
+					add_government_reform = feudalism_reform
+					change_religion = catholic
+					change_primary_culture = outremer
+					change_technology_group = western
+					
+					add_stability = 2
+					define_ruler = { dynasty = "de Hauteville" }
+					add_country_modifier = {
+						name =  crusader_purge
+						duration = 7300 #20 years
+					}
+					add_country_modifier = {
+						name =  AI_minor_crusade_help
+						duration = 10950 #30 years
+					}
+					set_estate_privilege = estate_church_one_faith_one_culture
+					set_estate_privilege = estate_church_enforced_one_faith
+					set_estate_privilege = estate_church_for_the_faith	
+					add_adm_power = 350
+					add_dip_power = 600
+					add_mil_power = 350
+					add_manpower = 10
+					add_sailors = 500
+					add_treasury = 350
+					add_prestige = 40
+					set_government_rank = 4
+					if = {
+						limit = { exists = KOJ}
+						KOJ = {
+							create_subject = {
+								subject_type = seigneury
+								subject = PREV
+							}
+						}
+					}
+					capital_scope = {
+						build_to_forcelimit = {
+							infantry = 0.8
+							cavalry = 0.2
+						}
+					}
+        		}
         		antioch_area = {
         			limit = {
         				OR = {
@@ -2153,16 +2602,103 @@ country_event = {
         			add_core = ATC
         			cede_province = ATC
         		}
-        		ATC = {
-        			set_capital = 3053
-        			add_accepted_culture = al_suryah_arabic
-					add_stability = 3
-					define_ruler = { dynasty = "de Hauteville" }
-        		}
+				3057 = {
+					add_core = ATC
+					cede_province = ATC
+				}
+				3058 = {
+					add_core = ATC
+					cede_province = ATC
+				}
+				add_truce_with = EDE
         	}
-        	add_truce_with = EDE
-        	add_truce_with = ATC
-        }
+			#SAO
+			if = {
+				limit = { NOT = { exists = SAO } }
+				if = {
+					limit = {
+						3059 = {
+							OR = {
+								owner = { ai = yes }
+								is_capital = no
+							}
+						}
+					}
+					3059 = {
+						add_core = SAO
+						#cede_province = SAO
+						change_culture = outremer
+						change_religion = catholic
+					}	
+				}
+				3059 = {owner {release = SAO }}
+				SAO = {
+					set_capital = 3059
+					#add_accepted_culture = al_suryah_arabic
+					add_stability = 2
+					add_adm_power = 350
+					add_dip_power = 600
+					add_mil_power = 350
+					add_manpower = 5
+					add_sailors = 150
+					add_treasury = 100	
+					define_ruler = { dynasty = "de Saône" }
+					add_country_modifier = {
+						name =  crusader_purge
+						duration = 7300 #20 years
+					}
+					add_country_modifier = {
+						name =  AI_minor_crusade_help
+						duration = 10950 #30 years
+					}
+					set_estate_privilege = estate_church_one_faith_one_culture
+					set_estate_privilege = estate_church_enforced_one_faith
+					set_estate_privilege = estate_church_for_the_faith					
+					ATC = {
+						create_subject = {
+							subject_type = march
+							subject = PREV
+						}
+					}
+					add_liberty_desire = 50
+					capital_scope = {
+						build_to_forcelimit = {
+							infantry = 0.8
+							cavalry = 0.2
+						}
+					}
+				}
+				if = {
+					limit = {
+						3060 = {
+							OR = {
+								owner = { ai = yes }
+								is_capital = no
+							}
+						}
+					}
+					3060 = {
+						add_core = SAO
+						cede_province = SAO
+					}
+				}
+				if = {
+					limit = {
+						3061 = {
+							OR = {
+								owner = { ai = yes }
+								is_capital = no
+							}
+						}
+					}
+					3061 = {
+						add_core = SAO
+						cede_province = SAO
+					}
+				}
+				add_truce_with = SAO
+			}			
+       }
         random_country = {
         	limit = {
         		is_in_war = {
@@ -2171,6 +2707,7 @@ country_event = {
         		}
         	}
         	white_peace = ROOT
+			add_prestige = 50
         }
     }
 
@@ -2318,15 +2855,26 @@ country_event = {
 			exists = KOJ
 			KOJ = { ai = yes }
 		}
+		hidden_effect = {
+			KOJ = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 		switch_tag = KOJ
 	}
-
 	option = {
 		name = vn_crusade_events.16.b
 		trigger = {
 			has_country_flag = tagswitch_for_jerusalem
 			exists = TPI
 			TPI = { ai = yes }
+		}
+		hidden_effect = {
+			TPI = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = TPI
 	}
@@ -2337,6 +2885,12 @@ country_event = {
 			has_country_flag = tagswitch_for_jerusalem
 			exists = TEM
 			TEM = { ai = yes }
+		}
+		hidden_effect = {
+			TEM = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = TEM
 	}
@@ -2349,6 +2903,12 @@ country_event = {
 			exists = event_target:random_seigneury_koj
 			event_target:random_seigneury_koj = { ai = yes }
 		}
+		hidden_effect = {
+			event_target:random_seigneury_koj = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 		switch_tag = event_target:random_seigneury_koj
 	}
 
@@ -2358,6 +2918,12 @@ country_event = {
 			has_country_flag = tagswitch_for_latin_empire
 			exists = LAE
 			LAE = { ai = yes }
+		}
+		hidden_effect = {
+			LAE = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = LAE
 	}
@@ -2369,6 +2935,12 @@ country_event = {
 			exists = TSS
 			TSS = { ai = yes }
 		}
+		hidden_effect = {
+			TSS = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 		switch_tag = TSS
 	}
 
@@ -2378,6 +2950,12 @@ country_event = {
 			has_country_flag = tagswitch_for_latin_empire
 			exists = ATH
 			ATH = { ai = yes }
+		}
+		hidden_effect = {
+			ATH = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = ATH
 	}
@@ -2390,6 +2968,12 @@ country_event = {
 			exists = event_target:random_seigneury_lae
 			event_target:random_seigneury_lae = { ai = yes }
 		}
+		hidden_effect = {
+			event_target:random_seigneury_lae = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 		switch_tag = event_target:random_seigneury_lae
 	}
 
@@ -2399,6 +2983,12 @@ country_event = {
 			has_country_flag = tagswitch_for_teutonic_order
 			exists = TEU
 			TEU = { ai = yes }
+		}
+		hidden_effect = {
+			TEU = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = TEU
 	}
@@ -2410,6 +3000,12 @@ country_event = {
 			exists = LIV
 			LIV = { ai = yes }
 		}
+		hidden_effect = {
+			LIV = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 		switch_tag = LIV
 	}
 
@@ -2419,6 +3015,12 @@ country_event = {
 			has_country_flag = tagswitch_for_edessa
 			exists = EDE
 			EDE = { ai = yes }
+		}
+		hidden_effect = {
+			EDE = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
 		}
 		switch_tag = EDE
 	}
@@ -2431,6 +3033,12 @@ country_event = {
 			ATC = { ai = yes }
 		}
 		switch_tag = ATC
+		hidden_effect = {
+			ATC = {
+				remove_country_modifier = AI_minor_crusade_help
+				remove_country_modifier = AI_major_crusade_help
+			}
+		}
 	}
 
 	option = {
@@ -2445,5 +3053,407 @@ country_event = {
 			clr_country_flag = tagswitch_for_livonian_order
 			clr_country_flag = tagswitch_for_edessa
 		}
+	}
+}
+
+country_event = { #launch automatically the crusade for AI papal pope. as he cannot do it as AI
+	id = vn_crusade_events.17
+	title = vn_crusade_events.17.t
+	desc = vn_crusade_events.17.d
+	picture = POPE_PREACHING_eventPicture
+	hidden = yes 
+	
+	trigger = {
+		ai = yes
+		tag = PAP
+		is_papal_controller = yes
+		NOT = {
+			any_country = {
+				coalition_target = ROOT
+			}
+		}
+		is_in_coalition = no
+		OR = {
+			current_age = age_of_holy_wars
+			current_age = age_of_crisis
+		}
+		OR = {
+			#muslim
+			2670 = {
+				controlled_by = owner
+				owner = {
+					religion_group = muslim
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			4974 = {
+				controlled_by = owner
+				owner = {
+					religion_group = muslim
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+					}
+				}
+			1052 = {
+				controlled_by = owner
+				owner = {
+					religion_group = muslim
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			3660 = {
+				controlled_by = owner
+				owner = {
+					religion_group = muslim
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			586 = {
+				controlled_by = owner
+				owner = {
+					religion_group = muslim
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			#pagan
+			402 = {
+				controlled_by = owner
+				owner = {
+					religion_group = pagan
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 2
+				}
+			}
+			5793 = {
+				controlled_by = owner
+				owner = {
+					religion_group = pagan
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 2
+				}
+			}
+			#hussite/cathar/bogomilst
+			2433 = {
+				controlled_by = owner
+				owner = {
+					religion_group = christian
+					NOT = { religion = catholic }
+					NOT = { religion = orthodox }
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			4063 = {
+				controlled_by = owner
+				owner = {
+					religion_group = christian
+					NOT = { religion = catholic }
+					NOT = { religion = orthodox }
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+			781 = {
+				controlled_by = owner
+				owner = {
+					religion_group = christian
+					NOT = { religion = catholic }
+					NOT = { religion = orthodox }
+					NOT = { alliance_with = ROOT }
+					is_subject = no
+					num_of_cities = 8
+				}
+			}
+				#orthodox
+			2233 = {
+				controlled_by = owner
+				owner = {
+		        	religion_group = christian
+		        	NOT = { religion = catholic }
+		        	num_of_cities = 8
+		        	is_subject = no
+		        }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = vn_crusade_trigger.tt
+			OR = {
+				NOT = { has_global_flag = crx_start }
+				had_global_flag = { flag = crx_start days = 7300 }
+			}
+		}
+	}
+	
+
+    mean_time_to_happen = { months = 12 }
+    #immediate = { hidden_effect = { set_global_flag = crx_start } }
+	option = {
+		name = "vn_crusade_events.17.a"
+		country_event = { id = vn_crusade_events.1 }
+	}
+}
+
+country_event = {#lose territory in anatolia
+	id = vn_crusade_events.18
+	title = vn_crusade_events.18.t
+	desc = vn_crusade_events.18.d
+	picture = POPE_PREACHING_eventPicture
+	is_triggered_only = yes
+	goto = 3380
+	
+	trigger = {
+		religion = catholic
+		at_war_with_religious_enemy = yes
+	}
+	
+	
+	immediate = {
+		hidden_effect = {
+			IF = {
+				limit = {
+					3380 = {
+						OR = {
+							is_capital = no
+							owner = {
+								ai = no
+							}
+						}
+					}
+				}
+				3380 = {
+					controller = {country_event = { id = vn_crusade_events.21}}
+					cede_province = ROOT
+					add_territorial_core = ROOT
+					add_province_triggered_modifier = crusader_camp
+					if = {
+						limit = {
+							has_fort_building_trigger = no
+						}
+						add_building = fort_14th
+					}
+				}
+			}
+			else = {
+				3381 = {
+					controller = { country_event = {id = vn_crusade_events.21}}
+					cede_province = ROOT
+					add_territorial_core = ROOT
+					add_province_triggered_modifier = crusader_camp
+					if = {
+						limit = {
+							has_fort_building_trigger = no
+						}
+						add_building = fort_14th
+					}
+				}
+			}		
+		}
+	}
+	option = {
+		name = "vn_crusade_events.18.a"
+		hidden_effect = {
+			country_event = { 
+				id = vn_crusade_events.19
+				days = 30
+				random = 30
+			}
+			3380 = {
+				previous_owner = {
+					country_event = { id = vn_crusade_events.21}
+				}
+			}	
+		}
+	}
+}
+
+country_event = {#lose territory in anatolia
+	id = vn_crusade_events.19
+	title = vn_crusade_events.19.t
+	desc = vn_crusade_events.19.d
+	picture = POPE_PREACHING_eventPicture
+	is_triggered_only = yes
+	goto = 6808
+	
+	trigger = {
+		religion = catholic
+		at_war_with_religious_enemy = yes
+	}
+	
+	
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					6808 = {
+						OR = {
+							is_capital = no
+							owner = {
+								ai = no
+							}
+						}
+					}
+				}
+				6808 = {
+					owner = {country_event = { id = vn_crusade_events.21}}
+					cede_province = ROOT
+					add_territorial_core = ROOT
+					add_province_triggered_modifier = crusader_camp
+					if = {
+						limit = {
+							has_fort_building_trigger = no
+						}
+						add_building = fort_14th
+					}
+				}
+			}
+			else = {
+				6263 = {
+					owner = {country_event = { id = vn_crusade_events.21}}
+					cede_province = ROOT
+					add_territorial_core = ROOT
+					add_province_triggered_modifier = crusader_camp
+					if = {
+						limit = {
+							has_fort_building_trigger = no
+						}
+						add_building = fort_14th
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = vn_crusade_events.19.a
+		hidden_effect = {
+			6808 = {
+				previous_owner = {
+					country_event = { id = vn_crusade_events.22}
+				}
+			}	
+		}	
+		#country_event = { id = vn_crusade_events.1 }
+	}
+}
+
+country_event = { #return the crusade camp
+	id = vn_crusade_events.20
+	title = vn_crusade_events.20.t
+	desc = vn_crusade_events.20.d
+	picture = POPE_PREACHING_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		any_owned_province = { 
+			has_province_modifier = crusader_camp
+		}
+		NOT = {at_war_with_religious_enemy = yes }
+	}
+	immediate = {
+		random_owned_province = {
+			limit  = {
+				has_province_modifier = crusader_camp
+			}
+			if = {
+				limit  = { NOT {nationalism = 10}}
+				remove_core = ROOT
+				previous_owner = {
+					country_event = {id = vn_crusade_events.23}
+				}
+				cede_province = previous_owner
+			}
+			remove_province_triggered_modifier = crusader_camp
+		}
+		random_owned_province = {
+			limit  = {
+				has_province_modifier = crusader_camp
+			}
+			if = {
+				limit  = { NOT {nationalism = 10}}
+				remove_core = ROOT
+				previous_owner = {
+					country_event = {id = vn_crusade_events.23}
+				}				
+				cede_province = previous_owner
+			}
+			remove_province_triggered_modifier = crusader_camp
+		}
+	}
+	option = {
+		name = vn_crusade_events.20.a
+		#country_event = { id = vn_crusade_events.1 }
+	}
+}
+	
+country_event = { #lose territory in anatolia
+	id = vn_crusade_events.21
+	title = vn_crusade_events.21.t
+	desc = vn_crusade_events.21.d
+	goto = 3380
+	picture = {
+		trigger = { NOT = { has_dlc = "Lions of the North" } }
+		picture = WOUNDED_SOLDIERS_eventPicture
+	}
+	picture = {
+		trigger = {has_dlc = "Lions of the North"}
+		picture = CRUSADER_HORDE_eventPicture
+	}
+	
+	is_triggered_only = yes
+	option = {
+		name = "vn_crusade_events.21.a"
+		#country_event = { id = vn_crusade_events.1 }
+	}
+}
+
+country_event = { #lose territory in anatolia
+	id = vn_crusade_events.22
+	title = vn_crusade_events.22.t
+	desc = vn_crusade_events.22.d
+	goto = 6808
+	picture = {
+		trigger = { NOT = { has_dlc = "Lions of the North" } }
+		picture = WOUNDED_SOLDIERS_eventPicture
+	}
+	picture = {
+		trigger = {has_dlc = "Lions of the North"}
+		picture = CRUSADER_HORDE_eventPicture
+	}
+	
+	is_triggered_only = yes
+	option = {
+		name = "vn_crusade_events.22.a"
+		#country_event = { id = vn_crusade_events.1 }
+	}
+}
+
+country_event = { #lose territory in anatolia
+	id = vn_crusade_events.23
+	title = vn_crusade_events.23.t
+	desc = vn_crusade_events.23.d
+	picture = {
+		trigger = { NOT = { has_dlc = "Lions of the North" } }
+		picture = WOUNDED_SOLDIERS_eventPicture
+	}
+	picture = {
+		trigger = {has_dlc = "Lions of the North"}
+		picture = CRUSADER_HORDE_eventPicture
+	}
+	
+	is_triggered_only = yes
+	option = {
+		name = "vn_crusade_events.23.a"
+		#country_event = { id = vn_crusade_events.1 }
 	}
 }

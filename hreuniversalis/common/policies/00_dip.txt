@@ -1007,7 +1007,7 @@ the_integrated_administration_act = {
 		full_idea_group = quality_ideas
 	}	
 	
-	vassal_income = 0.25
+	vassal_income = 0.15 #0.25
 	diplomatic_annexation_cost = -0.1
 	
 	effect = {}

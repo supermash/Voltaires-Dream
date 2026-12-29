@@ -1,0 +1,262 @@
+
+namespace = min_aut
+
+country_event = { #set the min autonomy
+	id = min_aut.1
+	title = min_aut.1.t
+	desc = min_aut.1.d
+	picture = COUNTRY_COLLAPSE_eventPicture
+	trigger = { 
+		NOT = { has_country_flag = min_aut_received }
+		NOT = { adm_tech = 39 }
+	}
+	is_triggered_only = yes 
+	hidden = yes
+	
+	mean_time_to_happen = { days = 1 } 
+	
+	immediate = {
+		hidden_effect = {
+			set_country_flag = min_aut_received
+			if = { #note the limit is tech of decision +3, exemple : if the decision to reduce ask a level 7, you need adm to spawn with adm tech 10 to not receive the first level but the second level of the modifier
+				limit = { NOT = {adm_tech = 10} }
+					add_country_modifier = {
+						name = min_aut_25_modifier
+						duration = -1
+					}
+				}
+			else_if = {
+				limit = { NOT = {adm_tech = 17} }
+					add_country_modifier = {
+						name = min_aut_20_modifier
+						duration = -1
+					}
+				}
+			else_if = {
+				limit = { NOT = {adm_tech = 24} }
+					add_country_modifier = {
+						name = min_aut_15_modifier
+						duration = -1
+					}
+				}
+			else_if = {
+				limit = { NOT = {adm_tech = 31} }
+					add_country_modifier = {
+						name = min_aut_10_modifier
+						duration = -1
+					}
+				}
+			else = {
+				add_country_modifier = {
+					name = min_aut_5_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = min_aut.1.a 
+	}
+}
+
+country_event = {
+	id = min_aut.2
+	title = min_aut.2.t
+	desc = min_aut.2.d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	
+	trigger = {
+		crown_land_share = 50
+		has_any_estates = yes
+		can_use_crown_land_interaction = sale_of_titles
+		OR = {
+			has_country_modifier = min_aut_25_modifier
+			has_country_modifier = min_aut_20_modifier
+			has_country_modifier = min_aut_15_modifier
+			has_country_modifier = min_aut_10_modifier
+			has_country_modifier = min_aut_5_modifier
+		}
+		NOT = {
+			OR = {
+				has_country_modifier = accept_sell_land_offer
+				has_country_modifier = refuse_sell_land_offer
+			}
+		}
+		NOT = { num_of_rebel_armies = 1 }
+		NOT = { num_of_rebel_controlled_provinces = 1 }
+		is_at_war = no
+	}
+	
+	mean_time_to_happen = { 
+		months = 240 
+		modifier = {
+			factor = 0.5
+			has_country_modifier = min_aut_25_modifier
+		}
+		modifier = {
+			factor = 0.75
+			has_country_modifier = min_aut_20_modifier
+		}
+		modifier = {
+			factor = 0.80
+			has_country_modifier = min_aut_15_modifier
+		}
+		modifier = {
+			factor = 1.25
+			has_country_modifier = min_aut_5_modifier
+		}
+		modifier = {
+			factor = 0.5
+			crown_land_share = 70
+		}
+	}
+
+	option = { #sall some land
+		name = min_aut.2.a
+		ai_chance = {
+			factor = 5
+		}
+		if = {
+			limit = { 
+				NOT = { has_government_attribute = no_crownland_money_loss_to_age } 
+				NOT = { has_country_flag = enable_full_ducat_gain_from_selling_crownland_flag }
+			}
+			if = {
+				limit = {
+					OR = {
+						current_age = age_of_empire
+						current_age = age_of_holy_wars
+						current_age = age_of_crisis
+						current_age = age_of_dynasticism
+						current_age = age_of_discovery
+					}
+				}
+				add_years_of_estate_land_income = 2.5
+			}
+			else_if = {
+				limit = { current_age = age_of_reformation }
+				add_years_of_estate_land_income = 2.0
+			}
+			else_if = {
+				limit = { current_age = age_of_absolutism }
+				add_years_of_estate_land_income = 1.5
+			}
+			else_if = {
+				limit = { current_age = age_of_revolutions }
+				add_years_of_estate_land_income = 1.0
+			}
+			else_if = {
+				limit = { current_age = age_of_ideology }
+				add_years_of_estate_land_income = 0.5
+			}
+		}
+		else = {
+			add_years_of_estate_land_income = 2.5
+		}
+		if = {
+			limit = {
+				NOT = { has_government_attribute = can_sell_crownland_to_single_estates }
+				NOT = { has_country_flag = can_sell_crownland_to_estates_targeted_flag }
+			}
+			custom_tooltip = ESTATES_SALE_OF_TITLES_DESC
+			give_estate_land_share_gigantic = { estate = all }
+			add_estate_loyalty = {
+				estate = all
+				loyalty = 10
+				short = yes
+			}
+			if = {
+				limit = {
+					has_government_attribute = selling_titles_increases_pa
+				}
+				add_patriarch_authority = 0.05
+			}
+		}
+		else = {
+			country_event = {
+				id = estate_privileges_and_agendas_events.6
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = recent_land_distribution
+			}
+			clr_country_flag = recent_land_distribution
+		}
+		add_country_modifier = {
+			name = accept_sell_land_offer 
+			duration = 3650
+		}
+		set_country_flag = recent_land_distribution
+		on_sale_of_titles_effect = yes
+    }
+	option = { #no
+		name = min_aut.2.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = {stability = 2}
+					unrest = 1
+					has_disaster = yes
+				}
+			}
+			modifier = {
+				factor = 1.5
+				stability = 3
+			}
+			modifier = {
+				factor = 3
+				crown_land_share = 75
+			}
+			modifier = {
+				factor = 2
+				NOT = {
+					OR = {
+						has_country_modifier = min_aut_25_modifier
+						has_country_modifier = min_aut_20_modifier
+					}
+				}
+			}
+		}
+		if= {
+			limit = {
+				OR = {
+					has_country_modifier = min_aut_25_modifier
+					has_country_modifier = min_aut_20_modifier
+				}
+			}
+			if = {
+				limit = {stability = -1}
+				add_stability = -2
+			}
+			else = {
+				add_adm_power = -200
+			}
+			add_estate_loyalty = {
+				estate = all
+				loyalty = -20
+				short = yes
+			}
+		}
+		else = {
+			if = {
+				limit = {stability = -2}
+				add_stability = -1
+			}
+			else = {
+				add_adm_power = -100
+			}
+			add_estate_loyalty = {
+				estate = all
+				loyalty = -10
+				short = yes
+			}
+		}
+		add_country_modifier = {
+			name = refuse_sell_land_offer
+			duration = 5475
+		}
+	}
+}

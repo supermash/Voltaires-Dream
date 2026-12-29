@@ -1575,7 +1575,63 @@ estate_church_for_the_faith = {
 		modifier = { monthly_russian_modernization = -0.03 }
 	}
 	ai_will_do = {
-		factor = 0
+		factor = 0.5
+		modifier = {
+			factor = 100
+			OR = {
+				has_country_modifier = crusader_purge
+				tag = KOJ
+				is_subject_of_type = seigneury
+			}
+			OR = {
+				religion = catholic
+				religion = catholique
+			}
+		}
+		modifier = {
+			factor = 1.25
+			is_at_war = yes
+			OR = {
+				religion = catholic
+				religion = catholique
+			}
+		}
+		modifier = {
+			factor = 0.5
+			is_at_war = no
+		}
+		modifier = {
+			factor = 0.5
+			NOT = {
+				OR = {
+					age = age_of_holy_wars
+					age = age_of_crisis
+				}
+			}
+		}
+		modifier = {
+			factor = 1.5
+			government = theocracy
+			OR = {
+				religion = catholic
+				religion = catholique
+			}
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				religion = catholic
+				religion = catholique
+			}
+			OR = {
+				age = age_of_holy_wars
+				age = age_of_crisis
+			}
+		}
+		modifier = {
+			factor = 0.1
+			is_absolutism_active = yes
+		}
 	}
 }
 
@@ -2148,18 +2204,34 @@ estate_church_one_faith_one_culture = {
 	}
 	cooldown_years = 15
 	ai_will_do = {
-		factor = 10
+		factor = 5
 		modifier = {
-			factor = 0
+			factor = 0.25
 			NOT = { dominant_religion = ROOT }
 		}
 		modifier = {
-			factor = 0
+			factor = 1.25
+			dominant_religion = ROOT 
+		}
+		modifier = {
+			factor = 0.25
 			NOT = { dominant_culture = ROOT }
 		}
 		modifier = {
+			factor = 1.25
+			dominant_culture = ROOT 
+		}
+		modifier = {
+			factor = 1.5
+			has_idea_group = religious_ideas
+		}
+		modifier = {
+			factor = 0.1
+			has_idea_group = humanist_ideas
+		}
+		modifier = {
 			factor = 100
-			NOT = { average_autonomy = 15 }
+			NOT = { average_autonomy = 35 }
 			dominant_religion = ROOT
 			dominant_culture = ROOT
 		}

@@ -112,6 +112,9 @@ on_startup = {
 			desc = until_end_of_age_desc
 		}
 	}
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
 }
 
 on_war_won = {
@@ -1089,6 +1092,9 @@ on_battle_lost_unit = {
 }
 
 on_five_year_pulse = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone, this on_action in case of a specific release like missions or events country creation
+	}
 	random_events = {
 		#Cultural
 		100 = vn_ideagroups.21
@@ -1260,6 +1266,9 @@ on_general_recruited = {
 }
 
 on_create_vassal = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
 	if = {
 		limit = {
 			has_dlc = "Emperor"
@@ -1484,5 +1493,56 @@ on_concentrate_development = {
 			owner = { has_government_attribute = concentrating_development_reduces_nationalism }
 		}
 		add_nationalism = -5
+	}
+}
+
+on_country_released = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
+}
+
+on_create_client_state = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
+}
+
+on_country_creation = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
+}
+on_colonial_nation_established  = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone 
+	}
+}
+on_released_hre_member = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone
+	}
+}
+on_hre_released_vassal = {
+	events = {
+		min_aut.1 #set the min autonomy of everyone
+	}
+}
+
+on_war_ended = {
+	events = {
+		vn_crusade_events.20 #transfer crusader territory back
+	}
+}
+
+on_main_war_lost = {
+	events = {
+			vn_crusade_events.20 #transfer crusader territory back
+	}
+}
+
+on_main_war_won = {
+	events = {
+			vn_crusade_events.20 #transfer crusader territory back
 	}
 }

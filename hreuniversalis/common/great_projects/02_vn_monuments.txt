@@ -2068,6 +2068,7 @@ brussels_town_hall = {#regional wonder
 	can_upgrade_trigger = {
 		OR = {
 			culture_group = dutch_group
+			culture_group = french
 			culture = roman
 			culture = frankish
 		}
@@ -2076,6 +2077,7 @@ brussels_town_hall = {#regional wonder
 	keep_trigger = {
 		OR = {
 			culture_group = dutch_group
+			culture_group = french
 			culture = roman
 			culture = frankish
 		}

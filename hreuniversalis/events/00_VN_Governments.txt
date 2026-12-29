@@ -2516,7 +2516,7 @@ country_event = {
 		else = {
 			add_government_reform = monastic_order_reform
 		}
-		lose_reforms = 4
+		lose_reforms = 1
 	}
 
 	option = {
@@ -2524,7 +2524,7 @@ country_event = {
 		ai_chance = { factor = 0 }
 		trigger = { NOT = { has_reform = crusader_order_reform } }
 		add_government_reform = crusader_order_reform
-		lose_reforms = 4
+		lose_reforms = 1
 	}
 
 	option = {
@@ -2532,13 +2532,13 @@ country_event = {
 		ai_chance = { factor = 0 }
 		trigger = { NOT = { has_reform = leading_clergy_reform } }
 		add_government_reform = leading_clergy_reform
-		lose_reforms = 4
+		lose_reforms = 1
 	}
 
 	option = {
 		name = "abbacy_events.11.dd"
 		ai_chance = { factor = 100 }
-		add_devotion = 1
+		#add_devotion = 1
 	}
 }
 

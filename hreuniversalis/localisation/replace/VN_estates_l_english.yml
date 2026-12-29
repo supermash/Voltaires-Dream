@@ -1343,3 +1343,5 @@
  desc_rajputs_curtailed_modifier: "We have stripped several prominent Arteshtaran nobles of their ranks. This has not instilled confidence in our Arteshtaran soldiers."
  opinion_rajput_connections: "Arteshtaran Connections"
  opinion_rajput_claims: "Arteshtaran Feud"
+ 
+ estate_church_one_faith_one_culture_gta: "Every owned province of the §Y[Root.Religion.GetName]§! faith, which is either in the §Y[Root.Culture.GetGroupName]§! culture group or has an §Yaccepted culture§!, gains '§YReligious Society§!', giving the following effects:\nLocal Unrest: §G-1.00§!\nLocal Tax Modifier: §G+5.0%§!\nLocal Production Efficiency: §G+10.0%§!\nLocal Manpower Modifier: §G+5.0%§!"

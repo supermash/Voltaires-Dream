@@ -5,7 +5,7 @@ primary_culture = armenian
 religion = coptic
 technology_group = eastern
 capital = 3660
-
+historical_rival = ATC
 #First Indep
 1071.8.26 = {
 	monarch = {

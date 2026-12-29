@@ -11,14 +11,18 @@ is_canton = {
 	opinion = 25
 }
 converted_seigneury_into_vassal_opinion = {
-	opinion = -30
-	yearly_decay = 2
+	opinion = -100
+	yearly_decay = 4
 }
 converted_partial_principality_into_vassal_opinion = {
 	opinion = -30
 	yearly_decay = 2
 }
-
+trade_protectorate_called_into_war = {
+	opinion = -75
+	yearly_decay = 5
+	min = -300
+}
 #HistoryPerson
 karling_frank_coronation_opinion = {
 	opinion = -100

@@ -615,6 +615,9 @@
  georgian_discipline.tt: "Gain §G2§! Army Tradition per monthly £mil£"
  georgian_discipline_modifier: "Inspired Army Discipline"
  desc_georgian_discipline_modifier: "We have temporarily strengthened the discipline of our soldiers."
+ 
+ mechanic_temples_modifier_yes: "Temples and Cathedrals give the province §G+20.0%§! Local Tax Modifier and §G-2.00§! Local Unrest"
+
 #Sardinian Isolationism
  ability_sardinian_isolationism_mechanic: "Sardinian Isolationism"
  ISOLATIONISM_POLICY: "A Isolationism Focus"

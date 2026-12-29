@@ -389,7 +389,7 @@ call_seigneury_into_wars = {
 			}
 			custom_trigger_tooltip = {
 				tooltip = FROM_IS_REBELLIOUS_TT
-				FROM = { liberty_desire = 50 }
+				FROM = { NOT = {liberty_desire = 50 }}
 			}
 		}
 		if = {
@@ -431,6 +431,17 @@ call_seigneury_into_wars = {
 				FROM = { is_at_war = no }
 			}
 		}
+		
+		if = {
+			limit = {
+				NOT = {legitimacy = 25} 
+				government = monarchy
+			}
+			custom_trigger_tooltip = {
+				tooltip = NOT_ENOUGH_LEGITIMACY
+				legitimacy = 25
+			}
+		}
 	}
 	on_accept = {
 		FROM = {
@@ -439,6 +450,10 @@ call_seigneury_into_wars = {
 				modifier = trade_protectorate_called_into_war
 			}
 			join_all_defensive_wars_of = ROOT
+		}
+		if = { 
+			limit = { government = monarchy}
+			add_legitimacy = -2
 		}
 		if = {
 			limit = {
@@ -451,6 +466,10 @@ call_seigneury_into_wars = {
 				}
 				join_all_offensive_wars_of = ROOT
 			}
+			if = { 
+				limit = { government = monarchy}
+				add_legitimacy = -3
+			}
 		}
 	}
 	on_decline = {
@@ -458,6 +477,110 @@ call_seigneury_into_wars = {
 
 	ai_will_do = { # this is a trigger
 		always = yes
+	}
+}
+
+seigneury_join_into_wars = {
+	category = influence
+	require_acceptance = no
+
+	is_visible = {
+		is_subject_of_type = seigneury
+		is_subject_of = FROM
+	}
+	is_allowed = {
+		if = {
+			limit = {
+				AI = yes
+				liberty_desire = 50 
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_REBELLIOUS_TT
+				NOT = {liberty_desire = 50}
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_NOT_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+		if = {
+			limit = {
+				ai = yes
+				NOT = {
+					has_opinion = {
+						who = FROM
+						value = 0
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_MUST_HAVE_POSITIVE_OPINION_TT
+				has_opinion = {
+					who = FROM
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {is_at_war = no }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+					FROM = {is_at_war = yes}
+			}
+		}
+	}
+	on_accept = {
+		join_all_defensive_wars_of = FROM
+		join_all_offensive_wars_of = FROM
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		OR = {
+			AND  = {
+				any_country = {
+					NOT = {religion_group = christian}
+					is_in_war = { 
+						attacker_leader = THIS
+						defenders = FROM
+						NOT = {defender_leader = FROM}
+					}
+				}
+				NOT = {liberty_desire = 25} 
+				FROM = {legitimacy = 50}
+			}
+			AND  = {
+				any_country = {
+					NOT = {religion_group = christian}
+					is_in_war = { 
+						attacker_leader = THIS
+						defender_leader = FROM
+					}
+				}
+				NOT = {liberty_desire = 40} 
+			}
+			AND = {
+				NOT = {liberty_desire = 10}
+				FROM = {legitimacy = 75}
+				army_size_percentage = 0.5
+				years_of_manpower = 3
+				NOT = {num_of_loans = 1}
+				NOT = {war_exhaustion = 3}
+			}
+		}
+		is_bankrupt = no
+		NOT = {num_of_rebel_armies = 1}
+		NOT = {num_of_rebel_controlled_provinces = 1}
+		stability = 0
+		has_any_disaster = no
 	}
 }
 

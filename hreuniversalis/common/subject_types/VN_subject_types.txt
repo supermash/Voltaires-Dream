@@ -75,7 +75,7 @@ partial_principality = {
 	liberty_desire_development_ratio = 0.25
 	trust_on_start = 0
 
-	relative_power_class = 0
+	relative_power_class = 1
 
 	# Subject Interactions:
 	return_land = yes
@@ -135,6 +135,7 @@ seigneury = {
 	separatists_become_subjects = yes
 	overlord_protects_external = yes
 	allows_taking_land_without_independence = yes
+	can_have_subjects_of_other_types = yes
 	can_use_claims = no
 	forms_trade_companies = no
 	can_concentrate_development = no
@@ -144,13 +145,13 @@ seigneury = {
 	can_fight_independence_war = no
 	can_be_co_belligerented = yes    #Enemies can force this subject to join its overlord into the defense war. Only used when the subject has the "joins_overlords_wars = no". By default it's "no".
 	must_accept_cta_from_overlord = yes    #Overlord can ask subject to join wars like it could ask allies to join. You would require favors  to call them to wars. Only used when the subject has the "joins_overlords_wars = no". By default it's "no"
-	opinion_cost_to_join_offensive_wars = 100   #Defines how much opinion the subject loses of the overlord to call the subject into an offensive war. Applied if you do not have Leviathan
-	opinion_cost_to_join_defensive_wars = 50   #Defines how much opinion the subject loses of the overlord to call the subject into a defensive war. Applied if you do not have Leviathan
+	opinion_cost_to_join_offensive_wars = 150   #Defines how much opinion the subject loses of the overlord to call the subject into an offensive war. Applied if you do not have Leviathan
+	opinion_cost_to_join_defensive_wars = 75  #Defines how much opinion the subject loses of the overlord to call the subject into a defensive war. Applied if you do not have Leviathan
 	opinion_cost_instead_of_favors_cost = yes   #Determines if the subject requires favors or opinion to join a the war. If set "yes" then it requires the aforementioned opinion costs - regardless if Leviathan is active or not. "No" is the default setting
 
 	liberty_desire_development_ratio = 0.25
 	trust_on_start = 0
-	base_liberty_desire = 10
+	base_liberty_desire = 25 #base 10
 	military_focus = 1
 
 	forcelimit_to_overlord = 0.025
@@ -160,7 +161,7 @@ seigneury = {
 
 	max_government_rank = 5
 
-	relative_power_class = 0
+	relative_power_class = 1
 	should_quit_wars_on_activation = yes
 
 	can_fight = {
@@ -191,16 +192,25 @@ seigneury = {
 	scutage = no
 	block_settlement_growth = no	
 	allow_settlement_growth = no
-	grant_core_claim = no
-	grant_province = no
+	place_relative_on_throne = no
+	bestow_gifts = no
+	#grant_core_claim = no
+	#grant_province = no
 	seize_territory = no
+	#embargo_rivals = no
+	divert_trade = no
 	#(enable)
-	bestow_gifts = yes
+	#bestow_gifts = yes
+	seize_court_resources = yes
 	request_extra_levies = yes
 	conscript_general = yes
 	demand_artifacts = yes
 	demand_additional_tribute = yes
-	embargo_rivals = no
+	grant_core_claim = yes
+	grant_province = yes
+	embargo_rivals = yes
+	return_land = yes
+	enforce_culture = yes
 	
 	# Modifiers
 	modifier_overlord = clear
@@ -243,8 +253,7 @@ canton = {
 	opinion_cost_to_join_defensive_wars = 20   #Defines how much opinion the subject loses of the overlord to call the subject into a defensive war. Applied if you do not have Leviathan
 
 	max_government_rank = 3
-
-	relative_power_class = 0
+	relative_power_class = 1
 	should_quit_wars_on_activation = yes
 
 	can_fight = {

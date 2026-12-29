@@ -417,7 +417,7 @@ appanage = {
 	can_concentrate_development = no
 	liberty_desire_development_ratio = 0.1
 	trust_on_start = 0
-	base_liberty_desire = 10.0
+	base_liberty_desire = 25.0 #base 10%
 	military_focus = 1.2
 
 	forcelimit_to_overlord = 0
@@ -447,16 +447,17 @@ appanage = {
 	grant_administrative_autonomy = yes
 	#(disable)
 	scutage = no
-	grant_core_claim = yes
-	grant_province = yes
 	place_relative_on_throne = no
 	enforce_religion = no
 	enforce_culture = no
 	seize_territory = no
+	divert_trade = no
 	#(enable)
 	contribute_to_capital = yes
 	return_land = yes
 	conscript_general = yes
+	grant_core_claim = yes
+	grant_province = yes
 	
 	# Modifiers
 	

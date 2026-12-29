@@ -5,6 +5,8 @@ primary_culture = outremer
 religion = catholic
 technology_group = western
 capital = 4946
+historical_friend = SCU
+
 
 1110.12.4 = {
 	monarch = {

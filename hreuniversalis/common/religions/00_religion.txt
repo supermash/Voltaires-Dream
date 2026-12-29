@@ -262,14 +262,18 @@ christian = {
 								num_of_cities = 8
 							}
 						}
-						4974 = {
-							controlled_by = owner
-							owner = {
-								religion_group = muslim
-								NOT = { alliance_with = ROOT }
-								is_subject = no
-								num_of_cities = 8
+						AND = {
+							4974 = {
+								controlled_by = owner
+								owner = {
+									#religion_group = muslim
+									NOT = {religion = catholic}
+									NOT = { alliance_with = ROOT }
+									is_subject = no
+									num_of_cities = 8
+								}
 							}
+							NOT = { has_global_flag = jerusalem_delivered }
 						}
 						1052 = {
 							controlled_by = owner
@@ -280,14 +284,18 @@ christian = {
 								num_of_cities = 8
 							}
 						}
-						3660 = {
-							controlled_by = owner
-							owner = {
-								religion_group = muslim
-								NOT = { alliance_with = ROOT }
-								is_subject = no
-								num_of_cities = 8
+						AND = {
+							3660 = {
+								controlled_by = owner
+								owner = {
+									#religion_group = muslim
+									NOT = {religion = catholic}
+									NOT = { alliance_with = ROOT }
+									is_subject = no
+									num_of_cities = 8
+								}
 							}
+							NOT = { has_global_flag = edessa_delivered }
 						}
 						586 = {
 							controlled_by = owner
@@ -299,23 +307,29 @@ christian = {
 							}
 						}
 						#pagan
-						402 = {
-							controlled_by = owner
-							owner = {
-								religion_group = pagan
-								NOT = { alliance_with = ROOT }
-								is_subject = no
-								num_of_cities = 2
+						AND = {
+							402 = {
+								controlled_by = owner
+								owner = {
+									religion_group = pagan
+									NOT = { alliance_with = ROOT }
+									is_subject = no
+									num_of_cities = 2
+								}
 							}
+							NOT = { has_global_flag = danzig_delivered }
 						}
-						5793 = {
-							controlled_by = owner
-							owner = {
-								religion_group = pagan
-								NOT = { alliance_with = ROOT }
-								is_subject = no
-								num_of_cities = 2
+						AND = {
+							5793 = {
+								controlled_by = owner
+								owner = {
+									religion_group = pagan
+									NOT = { alliance_with = ROOT }
+									is_subject = no
+									num_of_cities = 2
+								}
 							}
+							NOT = { has_global_flag = riga_delivered }
 						}
 						#hussite/cathar/bogomilst
 						2433 = {
@@ -352,20 +366,32 @@ christian = {
 							}
 						}
 						#orthodox
-						2233 = {
-							controlled_by = owner
-							owner = {
-		        				religion_group = christian
-		        				NOT = { religion = catholic }
-		        				num_of_cities = 8
-		        				is_subject = no
-		        			}
+						AND = {
+							2233 = {
+								controlled_by = owner
+								owner = {
+									#religion_group = christian
+									NOT = { religion = catholic }
+									num_of_cities = 8
+									is_subject = no
+								}
+							}
+							NOT = { has_global_flag = constantinople_delivered }
 						}
 					}
 				}
 				allow = {
 					is_subject = no
 					has_regency = no
+					custom_trigger_tooltip = {
+						tooltip = not_target_of_coalition.tt
+						NOT = {
+							any_country = {
+								coalition_target = ROOT
+							}
+						}
+					}
+					is_in_coalition = no
 					custom_trigger_tooltip = {
 						tooltip = vn_crusade_trigger.tt
 						OR = {
@@ -381,16 +407,20 @@ christian = {
 					}
 				}
 				ai_will_do = {
-					factor = 100
+					factor = 500
 					modifier = {
 						factor = 0
 						OR = {
 							is_at_war = yes
 							is_bankrupt = yes
-							is_rival = PAP
-							is_enemy = PAP
+							#is_rival = PAP
+							#is_enemy = PAP
 						}
 					}
+					#modifier = {
+						#factor = 1000
+						#current_age = age_of_holy_wars
+					#}
 				}				
 			}
 			send_papal_legate = {

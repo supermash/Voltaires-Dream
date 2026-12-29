@@ -113,7 +113,7 @@ athena =
 
 aphrodite =
 {
-	vassal_income = 0.25
+	vassal_income = 0.20 #0.25
 	tolerance_heathen = 2
 	
 	potential = { religion = hellenic_pagan }

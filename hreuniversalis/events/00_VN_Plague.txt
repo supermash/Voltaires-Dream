@@ -1210,18 +1210,31 @@ country_event = {
 
 	trigger = {
 		NOT = { has_disaster = black_death }
+		NOT = {age = age_of_empire}
 		any_owned_province = {
 			OR = {
-				development = 20
 				AND = {
-					development = 22
-					has_building = customs_house
+					development = 21 #20
+					owner = {
+						NOT = {has_institution = publichealth}	
+					}
 				}
 				AND = {
-					development = 25
+					development = 25 #22 
+					NOT = { has_building = arsenal}
+					OR  = {
+						has_building = customs_house
+						owner = {
+							has_institution = publichealth	
+						}
+					}
+				}
+				AND = {
+					development = 30 #25
 					has_building = arsenal
 				}
 			}
+			NOT = {has_province_modifier = influenza}
 		}
 	}
 
@@ -1230,16 +1243,28 @@ country_event = {
 			random_owned_province = {
 				limit = {
 					OR = {
-						development = 20
 						AND = {
-							development = 22
-							has_building = customs_house
+							development = 21 #20
+							owner = {
+								NOT = {has_institution = publichealth}	
+							}
 						}
 						AND = {
-							development = 25
+							development = 25 #22 
+							NOT = { has_building = arsenal}
+							OR  = {
+								has_building = customs_house
+								owner = {
+									has_institution = publichealth	
+								}
+							}
+						}
+						AND = {
+							development = 30 #25
 							has_building = arsenal
 						}
 					}
+					NOT = {has_province_modifier = influenza}
 				}
 				save_event_target_as = plague_prov
 			}
@@ -1248,16 +1273,36 @@ country_event = {
 
 	option = {
 		name = vn_plagues.3.a
-		custom_tooltip = vn_plagues.3.tt
-		hidden_effect = {
-			event_target:plague_prov = {
-				black_death_big_effect = yes
-				area = {
-					limit = {
-						owned_by = ROOT
-						NOT = { province_id = event_target:plague_prov }
+		if = {
+			limit = { NOT = {has_institution = publichealth}}
+			custom_tooltip = vn_plagues.3.tt
+			hidden_effect = {
+				event_target:plague_prov = {
+					black_death_big_effect = yes
+					area = {
+						limit = {
+							owned_by = ROOT
+							development = 5
+							NOT = { province_id = event_target:plague_prov }
+						}
+						black_death_small_effect = yes
 					}
-					black_death_small_effect = yes
+				}
+			}
+		}
+		else = {
+			custom_tooltip = vn_plagues.3bis.tt
+			hidden_effect = {
+				event_target:plague_prov = {
+					black_death_medium_effect = yes
+					area = {
+						limit = {
+							owned_by = ROOT
+							development = 5
+							NOT = { province_id = event_target:plague_prov }
+						}
+						black_death_small_effect = yes
+					}
 				}
 			}
 		}

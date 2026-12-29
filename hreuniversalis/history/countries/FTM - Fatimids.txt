@@ -12,6 +12,7 @@ religious_school = ismaili_school
 historical_friend = ALW
 historical_friend = HED
 historical_rival = SJK
+historical_rival = KOJ
 change_estate_land_share = {
 	estate = estate_mamluks
 	share = -10

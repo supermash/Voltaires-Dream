@@ -489,7 +489,9 @@ country_decisions = {
 				is_node_in_trade_company_region = yes
 			}
 			NOT = { religion_group = muslim }
-			has_dlc = "Cradle of Civilization"			
+			has_dlc = "Cradle of Civilization"
+			is_free_or_tributary_trigger = yes
+			NOT = {religion_group = christian}
 		}
 		allow = {
 			capital_scope = {

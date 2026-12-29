@@ -458,6 +458,24 @@ spriteTypes = {
 		transparencecheck = yes
 	}
 	spriteType = {
+		name = "GFX_icon_institution_maritime_trade"
+		texturefile = "gfx//interface//institutions//maritime_trade.dds"
+		loadType = "INGAME"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_institution_tab_maritime_trade"
+		texturefile = "gfx/interface/institutions//institution_tab_maritime_trade.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_tech_institution_maritime_trade"
+		texturefile = "gfx/interface/institutions/tech_institution_maritime_trade.dds"
+		noOfFrames = 5
+		transparencecheck = yes
+	}
+	spriteType = {
 		name = "GFX_icon_institution_universities"
 		texturefile = "gfx//interface//institutions//universities.dds"
 		loadType = "INGAME"

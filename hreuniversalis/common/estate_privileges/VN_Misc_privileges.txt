@@ -621,7 +621,7 @@ estate_nobles_hungarian_nobles = {
 		}
 	}
 	penalties = {
-		min_autonomy = 50
+		min_autonomy = 25
 		vassal_forcelimit_bonus = -0.25
 		vassal_income = -0.5
 		nomadic_tribes_influence_modifier = 0.1

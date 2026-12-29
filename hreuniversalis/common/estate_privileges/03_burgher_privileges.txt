@@ -2157,6 +2157,10 @@ estate_burghers_orthodox_tolerance = {
 		NOT = { religion = paulician }
 		NOT = { religion = bogomilist }
 		NOT = { religion = monothelite }
+		if = { 
+			limit = {ai = yes } 
+			NOT = { has_country_modifier = crusader_purge}
+		}
 		any_owned_province = {
 			OR = {
 				religion = orthodox
@@ -2242,7 +2246,7 @@ estate_burghers_orthodox_tolerance = {
 	benefits = {
 	}
 	ai_will_do = {
-		factor = 1000
+		factor = 100
 		modifier = {
 			factor = 0
 			NOT = {
@@ -2262,6 +2266,15 @@ estate_burghers_orthodox_tolerance = {
 		modifier = {
 			factor = 0
 			government = theocracy
+		}
+		modifier = {
+			factor = 0
+			has_idea_group = religious_ideas
+		}
+		modifier = {
+			factor = 0.1
+			religious_unity = 0.80
+			NOT = {has_estate_privilege = estate_burghers_orthodox_tolerance}
 		}
 		modifier = {
 			factor = 0

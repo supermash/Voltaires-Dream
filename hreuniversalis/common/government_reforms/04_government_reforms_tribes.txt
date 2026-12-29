@@ -601,7 +601,7 @@ tribe_becomes_monarchy_reform = {
 			hidden_effect = { set_country_flag = was_horde_flag }
 		}
 		set_country_flag = populists_in_government
-		lose_reforms = 4
+		lose_reforms = 2 #vanilla 4
 		if = {
 			limit = {
 				technology_group = nomad_group
@@ -672,7 +672,7 @@ tribe_becomes_republic_reform = {
 			hidden_effect = { set_country_flag = was_horde_flag }
 		}
 		set_country_flag = populists_in_government
-		lose_reforms = 4
+		lose_reforms = 2 #vanilla 4
 		if = {
 			limit = {
 				technology_group = nomad_group
@@ -767,7 +767,7 @@ tribe_becomes_theocracy_reform = {
 			hidden_effect = { set_country_flag = was_horde_flag }
 		}
 		set_country_flag = populists_in_government
-		lose_reforms = 4
+		lose_reforms = 2 #vanilla 4
 		if = {
 			limit = {
 				technology_group = nomad_group

@@ -1,0 +1,207 @@
+country_decisions = {
+
+	land_reform = {
+		major = yes
+		potential = {
+			OR = {
+				has_country_modifier = min_aut_25_modifier
+				has_country_modifier = min_aut_20_modifier
+				has_country_modifier = min_aut_15_modifier
+				has_country_modifier = min_aut_10_modifier
+				has_country_modifier = min_aut_5_modifier
+			}
+		}
+		allow = {
+			stability = 2
+			is_at_war = no
+			NOT = { unrest = 1 }
+			has_any_disaster = no
+			NOT = { num_of_rebel_armies = 1 }
+			if = {
+				limit = {
+					OR = {
+						religion = khabze
+						religion = uatsdin
+						religion = vainakh
+					}
+					is_religion_reformed = no
+				}
+				adm_power = 200
+				dip_power = 200
+				mil_power = 200
+			}
+			else_if = {
+				limit = {
+					government = republic
+				}
+				government_reform_progress = 200	
+			}
+			else = {
+				government_reform_progress = 150
+			}
+			if = {
+				limit = { has_country_modifier = min_aut_25_modifier}
+				OR = {
+					has_institution = investiture
+					adm_tech = 10
+				}
+				adm_tech = 7
+				NOT = { average_home_autonomy = 45}
+				if = {
+					limit = { has_estate = yes }
+					crown_land_share = 30
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = min_aut_20_modifier}
+				OR = {
+					has_institution = universities
+					adm_tech = 17
+				}
+				adm_tech = 14
+				NOT = { average_home_autonomy = 40}
+				if = {
+					limit = { has_estate = yes }
+					crown_land_share = 30
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = min_aut_15_modifier}
+				OR = {
+					has_institution = guilds
+					adm_tech = 24
+				}
+				adm_tech = 21
+				NOT = { average_home_autonomy = 35}
+				if = {
+					limit = { has_estate = yes }
+					crown_land_share = 35
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = min_aut_10_modifier}
+				OR = {
+					has_institution = publichealth
+					adm_tech = 31
+				}
+				adm_tech = 28
+				NOT = { average_home_autonomy = 30}
+				if = {
+					limit = { has_estate = yes }
+					crown_land_share = 35
+				}
+			}
+			else = {
+				OR = {
+					has_institution = renaissance
+					adm_tech = 39
+				}
+				adm_tech = 36
+				NOT = { average_home_autonomy = 25}
+				if = {
+					limit = { has_estate = yes }
+					crown_land_share = 40
+				}
+			}
+			if = {
+				limit = { has_country_modifier = reform_land_owner }
+				NOT = { has_country_modifier = reform_land_owner }
+			}		
+		}
+		
+		effect = {
+			if = {
+				limit = { has_country_modifier = min_aut_5_modifier} 
+				custom_tooltip = remove_min_aut
+			}
+			else = {
+				custom_tooltip = reduce_min_aut
+			}
+			add_stability = -2
+			if = {
+				limit = {
+					OR = {
+						religion = khabze
+						religion = uatsdin
+						religion = vainakh
+					}
+					is_religion_reformed = no
+				}
+				add_adm_power = -200
+				add_dip_power = -200
+				add_mil_power = -200
+			}
+			else_if = {
+				limit = {
+					government = republic
+				}
+				change_government_reform_progress = -200	
+			}
+			else = {
+				change_government_reform_progress = -150
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_country_modifier = min_aut_25_modifier}
+					remove_country_modifier = min_aut_25_modifier
+					add_country_modifier = {
+						name = min_aut_20_modifier
+						duration = -1
+					}
+				}
+				else_if = {
+					limit = { has_country_modifier = min_aut_20_modifier}
+					remove_country_modifier = min_aut_20_modifier
+					add_country_modifier = {
+						name = min_aut_15_modifier
+						duration = -1
+					}
+				}
+				else_if = {
+					limit = { has_country_modifier = min_aut_15_modifier}
+					remove_country_modifier = min_aut_15_modifier
+					add_country_modifier = {
+						name = min_aut_10_modifier
+						duration = -1
+					}
+				}
+				else_if = {
+					limit = { has_country_modifier = min_aut_10_modifier}
+					remove_country_modifier = min_aut_10_modifier
+					add_country_modifier = {
+						name = min_aut_5_modifier
+						duration = -1
+					}
+				}
+				else = {
+					remove_country_modifier = min_aut_5_modifier
+				}
+			}
+			add_country_modifier = {
+				name = reform_land_owner
+				duration = 3650
+			}
+			if = {
+				limit = {has_estate = yes }
+				#custom_tooltip = ESTATES_SEIZE_LAND_DESC
+				#take_estate_land_share_massive = { estate = all }
+				add_estate_loyalty = {
+						estate = all
+						loyalty = -30
+						short = yes
+				}
+				#custom_tooltip = seize_land_rebels_tt
+				if = { 
+					limit = { num_of_cities = 5 } 
+					spawn_rebels_seize_land_switch = yes
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+		}
+	
+	}
+
+}

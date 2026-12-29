@@ -488,6 +488,9 @@
  jerusalem_fiefs_mod: "Loyale Kreuzritter"
  desc_jerusalem_fiefs_mod: ""
  pay_jerusalem_power: "Herrschaftsgewalt beschränken"
+ 
+  mechanic_temples_modifier_yes: "Tempel und Kathedralen geben der Provinz §G+20,0%§! Steuereinnahmen (Lokal) und §G-2,00§! Unruhe (Lokal)"
+
 #Swiss Eidgenossenschaft
  ability_eidgenossenschaft_mechanic: "Schweizerische Eidgenossenschaft"
  eidgenossenschaft_power: "Eidgenossenschaft"
