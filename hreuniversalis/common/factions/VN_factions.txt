@@ -10,7 +10,7 @@ tur_militarists = {
 		manpower_recovery_speed = 0.1
 		unjustified_demands = -0.1
 		free_leader_pool = 1
-		tolerance_heathen = -3
+		tolerance_heathen = -2 #base -3
 	}
 }
 
@@ -34,7 +34,7 @@ tur_pacifists = {
 		build_cost = -0.1
 		culture_conversion_cost = -0.15
 		global_missionary_strength = 0.02
-		discipline = -0.05
+		discipline = -0.025 #base 0.05
 	}
 }
 
@@ -68,7 +68,7 @@ abb_benedictines = {
 	modifier = {
 		production_efficiency = 0.1
 		global_tax_modifier = 0.10
-		army_tradition = -0.50
+		army_tradition = -0.33 #base 0.5
 	}
 }
 
@@ -83,7 +83,7 @@ cla_flatha = {
 		mercenary_discipline = 0.025
 		cavalry_power = 0.05
 		recover_army_morale_speed = 0.05
-		yearly_corruption = 0.20
+		yearly_corruption = 0.10 #base 0.20
 	}
 }
 
@@ -94,7 +94,7 @@ cla_filid = {
 		diplomatic_reputation = 0.5
 		global_institution_spread = 0.05
 		technology_cost = -0.05
-		army_tradition_decay = 0.02
+		army_tradition_decay = 0.01 #base 0.02
 	}
 }
 
@@ -105,7 +105,7 @@ cla_druid = {
 		papal_influence = 0.5
 		global_tax_modifier = 0.1
 		state_maintenance_modifier = -0.05
-		prestige_decay = 0.02
+		prestige_decay = 0.01 #base 0.02
 	}
 }
 
@@ -123,7 +123,7 @@ pap_orsini = {
 	modifier = {
 		prestige = 0.5
 		inflation_reduction = 0.2
-		yearly_corruption = 0.20
+		yearly_corruption = 0.10 #base 0.20
 	}
 }
 
@@ -166,7 +166,7 @@ koj_patriarchate = {
 		idea_cost = -0.05
 		global_tax_modifier = 0.10
 		missionary_maintenance_cost = -0.25
-		tolerance_heathen = -3
+		tolerance_heathen = -2 #base -3
 	}
 }
 
@@ -178,7 +178,7 @@ koj_sergeants = {
 		global_prov_trade_power_modifier = 0.1
 		build_cost = -0.1
 		improve_relation_modifier = 0.25
-		discipline = -0.05
+		discipline = -0.025 #base 0.05
 	}
 }
 
@@ -190,6 +190,6 @@ koj_barons = {
 		manpower_recovery_speed = 0.1
 		land_maintenance_modifier = -0.1
 		reinforce_speed = 0.1
-		advisor_cost = 0.20
+		advisor_cost = 0.15 #base 0.20
 	}
 }
