@@ -561,7 +561,7 @@ technology = {
 		laytheology = 0.5
 	}
 		
-	trade_range				= 25
+	trade_range = 25
 	marketplace = yes 
 }
 

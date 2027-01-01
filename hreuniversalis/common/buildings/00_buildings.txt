@@ -791,17 +791,7 @@ fair = {
 		province_trade_power_modifier = 0.25
 	}
 
-	on_built = {
-		if = {
-			limit = {
-				FROM = { 
-					has_dlc = "Mandate of Heaven"
-					has_country_flag = mam_trade_building_prosperity_flag
-				}
-			}
-			add_prosperity = 5
-		}
-	}
+	on_built = {}
 	on_destroyed = {}
 	on_construction_started = { } #Fires when you start the construction,  ROOT - Province FROM - Country that started
 	on_construction_canceled = { } #Fires when you cancel the construction, ROOT - Province FROM - Country that canceled

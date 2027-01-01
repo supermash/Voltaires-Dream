@@ -2110,7 +2110,7 @@ add_latest_building = {
 			add_building = fort_16th
 		}
 		else_if = {
-			limit = { $builder$ = { mil_tech = 26 } }
+			limit = { $builder$ = { mil_tech = 19 } }
 			add_building = fort_15th
 		}
 		else = {
@@ -2131,6 +2131,7 @@ add_latest_building = {
 #Province effect
 upgrade_building = {
 	[[trade]
+	
 		if = {
 			limit = { has_building = trade_depot }
 			add_building = stock_exchange
@@ -2138,6 +2139,10 @@ upgrade_building = {
 		else_if = {
 			limit = { has_building = marketplace }
 			add_building = trade_depot
+		}
+		else_if = {
+			limit = { has_building = fair }
+			add_building = marketplace
 		}
 	]
 	[[government]

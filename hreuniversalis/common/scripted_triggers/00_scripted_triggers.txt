@@ -1291,6 +1291,7 @@ has_trade_building_trigger = {
 		OR = {
 			has_building = road_network
 			has_building = post_office
+			has_building = fair
 			has_building = marketplace
 			has_building = trade_depot
 			has_building = stock_exchange
@@ -1480,7 +1481,7 @@ province_has_current_tech_fort_trigger = {
 		if = {
 			limit = {
 				owner = {
-					NOT = { mil_tech = 26 }
+					NOT = { mil_tech = 19 }
 				}
 			}
 			has_building = fort_14th
@@ -1488,7 +1489,7 @@ province_has_current_tech_fort_trigger = {
 		if = {
 			limit = {
 				owner = {
-					mil_tech = 26
+					mil_tech = 19
 					NOT = { mil_tech = 48 }
 				}
 			}
@@ -1531,6 +1532,14 @@ province_has_current_tech_trade_trigger = {
 	custom_trigger_tooltip = {
 		tooltip = province_has_current_tech_trade_trigger_tt
 		if = {
+			limit = {
+				owner = {
+					NOT = { dip_tech = 36 }
+				}
+			}
+			has_building = fair
+		}
+		else_if = {
 			limit = {
 				owner = {
 					NOT = { dip_tech = 52 }

@@ -2750,7 +2750,7 @@ estate_nobles_build_fort_building_in_y = {
 				}
 				AND = {
 					has_building = fort_14th
-					ROOT = { mil_tech = 26 }
+					ROOT = { mil_tech = 19 }
 				}
 				AND = {
 					has_building = fort_15th
@@ -2868,7 +2868,7 @@ estate_nobles_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -2971,7 +2971,7 @@ estate_nobles_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3074,7 +3074,7 @@ estate_nobles_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3177,7 +3177,7 @@ estate_nobles_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3429,7 +3429,7 @@ estate_rajput_build_fort_building_in_y = {
 				}
 				AND = {
 					has_building = fort_14th
-					ROOT = { mil_tech = 26 }
+					ROOT = { mil_tech = 19 }
 				}
 				AND = {
 					has_building = fort_15th
@@ -3547,7 +3547,7 @@ estate_rajput_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3650,7 +3650,7 @@ estate_rajput_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3753,7 +3753,7 @@ estate_rajput_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -3856,7 +3856,7 @@ estate_rajput_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -4108,7 +4108,7 @@ estate_maratha_build_fort_building_in_y = {
 				}
 				AND = {
 					has_building = fort_14th
-					ROOT = { mil_tech = 26 }
+					ROOT = { mil_tech = 19 }
 				}
 				AND = {
 					has_building = fort_15th
@@ -4226,7 +4226,7 @@ estate_maratha_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -4329,7 +4329,7 @@ estate_maratha_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -4432,7 +4432,7 @@ estate_maratha_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -4535,7 +4535,7 @@ estate_maratha_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -4787,7 +4787,7 @@ estate_qizilbash_build_fort_building_in_y = {
 				}
 				AND = {
 					has_building = fort_14th
-					ROOT = { mil_tech = 26 }
+					ROOT = { mil_tech = 19 }
 				}
 				AND = {
 					has_building = fort_15th
@@ -4905,7 +4905,7 @@ estate_qizilbash_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5008,7 +5008,7 @@ estate_qizilbash_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5111,7 +5111,7 @@ estate_qizilbash_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5214,7 +5214,7 @@ estate_qizilbash_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5466,7 +5466,7 @@ estate_ghulams_build_fort_building_in_y = {
 				}
 				AND = {
 					has_building = fort_14th
-					ROOT = { mil_tech = 26 }
+					ROOT = { mil_tech = 19 }
 				}
 				AND = {
 					has_building = fort_15th
@@ -5584,7 +5584,7 @@ estate_ghulams_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5687,7 +5687,7 @@ estate_ghulams_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5790,7 +5790,7 @@ estate_ghulams_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -5893,7 +5893,7 @@ estate_ghulams_build_fort_building_in_y = {
 					}
 					AND = {
 						has_building = fort_14th
-						ROOT = { mil_tech = 26 }
+						ROOT = { mil_tech = 19 }
 					}
 					AND = {
 						has_building = fort_15th
@@ -6064,15 +6064,24 @@ estate_ghulams_build_fort_building_in_y = {
 
 estate_burghers_build_trade_building_in_y = {
 	can_select = {
-		dip_tech = 36
+		dip_tech = 24 #base 36
 		any_owned_province = {
 			is_state_core = root
 			NOT = { has_building = stock_exchange }
 			OR = {
 				AND = {
+					NOT = { has_building = fair }
 					NOT = { has_building = marketplace }
 					NOT = { has_building = trade_depot }
 					num_free_building_slots = 1
+				}
+				AND = {
+					ROOT = { dip_tech = 36 }
+					NOT = { has_building = marketplace }
+					OR = {
+						num_free_building_slots = 1
+						has_building = fair
+					}
 				}
 				AND = {
 					ROOT = { dip_tech = 52 }
@@ -6106,9 +6115,18 @@ estate_burghers_build_trade_building_in_y = {
 					NOT = { has_building = stock_exchange }
 					OR = {
 						AND = {
+							NOT = { has_building = fair }
 							NOT = { has_building = marketplace }
 							NOT = { has_building = trade_depot }
 							num_free_building_slots = 1
+						}
+						AND = {
+							ROOT = { dip_tech = 36 }
+							NOT = { has_building = marketplace }
+							OR = {
+								num_free_building_slots = 1
+								has_building = fair
+							}
 						}
 						AND = {
 							ROOT = { dip_tech = 52 }
@@ -6140,9 +6158,18 @@ estate_burghers_build_trade_building_in_y = {
 				NOT = { has_building = stock_exchange }
 				OR = {
 					AND = {
+						NOT = { has_building = fair }
 						NOT = { has_building = marketplace }
 						NOT = { has_building = trade_depot }
 						num_free_building_slots = 1
+					}
+					AND = {
+						ROOT = { dip_tech = 36 }
+						NOT = { has_building = marketplace }
+						OR = {
+							num_free_building_slots = 1
+							has_building = fair
+						}
 					}
 					AND = {
 						ROOT = { dip_tech = 52 }
@@ -6185,9 +6212,18 @@ estate_burghers_build_trade_building_in_y = {
 				NOT = { has_building = stock_exchange }
 				OR = {
 					AND = {
+						NOT = { has_building = fair }
 						NOT = { has_building = marketplace }
 						NOT = { has_building = trade_depot }
 						num_free_building_slots = 1
+					}
+					AND = {
+						ROOT = { dip_tech = 36 }
+						NOT = { has_building = marketplace }
+						OR = {
+							num_free_building_slots = 1
+							has_building = fair
+						}
 					}
 					AND = {
 						ROOT = { dip_tech = 52 }
@@ -6218,9 +6254,18 @@ estate_burghers_build_trade_building_in_y = {
 				NOT = { has_building = stock_exchange }
 				OR = {
 					AND = {
+						NOT = { has_building = fair }
 						NOT = { has_building = marketplace }
 						NOT = { has_building = trade_depot }
 						num_free_building_slots = 1
+					}
+					AND = {
+						ROOT = { dip_tech = 36 }
+						NOT = { has_building = marketplace }
+						OR = {
+							num_free_building_slots = 1
+							has_building = fair
+						}
 					}
 					AND = {
 						ROOT = { dip_tech = 52 }
@@ -6251,9 +6296,18 @@ estate_burghers_build_trade_building_in_y = {
 				NOT = { has_building = stock_exchange }
 				OR = {
 					AND = {
+						NOT = { has_building = fair }
 						NOT = { has_building = marketplace }
 						NOT = { has_building = trade_depot }
 						num_free_building_slots = 1
+					}
+					AND = {
+						ROOT = { dip_tech = 36 }
+						NOT = { has_building = marketplace }
+						OR = {
+							num_free_building_slots = 1
+							has_building = fair
+						}
 					}
 					AND = {
 						ROOT = { dip_tech = 52 }
@@ -6288,12 +6342,34 @@ estate_burghers_build_trade_building_in_y = {
 			}
 			else_if = {
 				limit = {
+					has_building = fair
+				}
+				ROOT = {
+					set_variable = {
+						which = estate_burghers_build_trade_building_in_y_var
+						value = 
+					}
+				}
+			}
+			else_if = {
+				limit = {
 					has_building = marketplace
 				}
 				ROOT = {
 					set_variable = {
 						which = estate_burghers_build_trade_building_in_y_var
 						value = 2
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_building = fair
+				}
+				ROOT = {
+					set_variable = {
+						which = estate_burghers_build_trade_building_in_y_var
+						value = 4
 					}
 				}
 			}
@@ -6352,12 +6428,28 @@ estate_burghers_build_trade_building_in_y = {
 					}
 				}
 			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = estate_burghers_build_trade_building_in_y_var
+						value = 4
+					}
+				}
+				event_target:agenda_province = {
+					OR = {
+						has_building = trade_depot
+						has_building = stock_exchange
+						has_building = fair
+					}
+				}
+			}
 			else = {
 				event_target:agenda_province = {
 					OR = {
 						has_building = marketplace
 						has_building = trade_depot
 						has_building = stock_exchange
+						has_building = fair
 					}
 				}
 			}
