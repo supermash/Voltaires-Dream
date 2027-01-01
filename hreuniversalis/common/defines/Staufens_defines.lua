@@ -100,7 +100,7 @@ NDefines.NMilitary.TRANSPORT_SPEED = 12.0
 NDefines.NMilitary.BASE_COMBAT_WIDTH = 10.0
 NDefines.NMilitary.LOW_MORALE_THRESHOLD = 0.33
 NDefines.NMilitary.DAYS_PER_SIEGE_PHASE = 20
-NDefines.NMilitary.FORTRESS_COST = 0.33
+NDefines.NMilitary.FORTRESS_COST = 0.40 
 NDefines.NMilitary.MIN_MONTHLY_MANPOWER = 0.05
 NDefines.NMilitary.SUPPLYLIMIT_BASE_MULTIPLIER = 3.0
 
