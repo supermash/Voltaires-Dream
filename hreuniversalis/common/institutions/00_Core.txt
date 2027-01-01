@@ -795,6 +795,7 @@ universities = {
 			superregion = bohemia_superregion
 			superregion = germanysouth_superregion
 			superregion = italy_superregion
+			superregion = sicily_superregion
 		}
 	}
 	start_chance = 5		#in 100 for when a province can_start
@@ -1785,6 +1786,10 @@ renaissance = {
 		OR = {
 			superregion = sicily_superregion
 			superregion = italy_superregion
+			AND = {
+				continent = europe
+				is_year = 1475
+			}
 		}
 		#OR = {
 			#is_island = no
@@ -1795,7 +1800,18 @@ renaissance = {
 			development = 20
 			is_capital = yes
 			normal_or_historical_nations = no
-			is_year = 1475
+		}
+		if = {
+			limit = {
+				has_dlc = "Mandate of Heaven"
+			}
+			OR = {
+				is_year = 1465
+				custom_trigger_tooltip = {
+					tooltip = tooltip_prosperous_state_institution
+					is_prosperous = yes
+				}
+    		}
 		}
 	}
 	start_chance = 5		#in 100 for when a province can_start
@@ -1851,9 +1867,7 @@ renaissance = {
 					culture_group = rhaetic
 					culture = langobardic
 				}
-			}
-			
-			
+			}	
 		}
 		modifier = {
 			factor = 0.05
@@ -1890,6 +1904,19 @@ renaissance = {
 				continent = europe
 				is_year = 1500
 				development = 5
+			}
+		}
+		modifier = {
+			factor = 0.15
+			scale = yes
+			potential = {
+				continent = europe
+				has_dlc = "Mandate of Heaven"
+			}
+			custom_trigger_tooltip = {
+					tooltip = tooltip_prosperous_state_institution
+					is_state = yes
+					is_prosperous = yes
 			}
 		}
 		modifier = {

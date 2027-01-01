@@ -349,6 +349,7 @@ technology = {
 	trade_range				=	25
 
 	may_slander_merchants = yes
+	fair = yes
 }
 
 technology = {

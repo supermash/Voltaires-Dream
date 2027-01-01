@@ -87,6 +87,7 @@
  tooltip_has_humanist_ideas: "Hat die humanistischen Ideen vollendet"
  ivestit.tt: "Provinz hat einen §YKardinal§! oder es sind keine §YKardinäle§! mehr übrig"
  tooltip_30_percent_trade_share: "Verfügt über mindestens §Y30%§! Handelsmacht im Handelsknoten"
+ tooltip_prosperous_state_institution: "Befindet sich in einem wohlhabenden Staat"
  
 #Modifiers
  birthplace_of_investiture: "Geburtsort der Investitur"

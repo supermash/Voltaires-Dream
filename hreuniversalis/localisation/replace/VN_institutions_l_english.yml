@@ -97,6 +97,7 @@
  tooltip_has_large_port_trade_center: "Coastal trade center of level 2 or 3"
  tooltip_capital_republic_high_trade_income: "Capital of a coastal Republic with at least §Y30%§! trade income or a monthly trade income of §Y5§!"
  tooltip_capital_non_tribal_high_trade_income: "Capital of a coastal country with at least §Y45%§! trade income or a monthly trade income of §Y10§!"
+ tooltip_prosperous_state_institution: "Is in a prosperous State"
  
  
  

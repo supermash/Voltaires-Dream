@@ -951,6 +951,46 @@ spriteTypes = {
 		loadType = "INGAME"
 	}
 	spriteType = {
+		name = "GFX_fair"
+		texturefile = "gfx//interface//buildings//latin_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_easterngfx"
+		texturefile = "gfx//interface//buildings//eastern_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_asiangfx"
+		texturefile = "gfx//interface//buildings//eastern_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_africangfx"
+		texturefile = "gfx//interface//buildings//muslim_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_southamericagfx"
+		texturefile = "gfx//interface//buildings//latin_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_northamericagfx"
+		texturefile = "gfx//interface//buildings//latin_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_indiangfx"
+		texturefile = "gfx//interface//buildings//muslim_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_fair_muslimgfx"
+		texturefile = "gfx//interface//buildings//muslim_fair.tga"
+		loadType = "INGAME"
+	}
+	spriteType = {
 		name = "GFX_marketplace"
 		texturefile = "gfx//interface//buildings//latin_marketplace.tga"
 		loadType = "INGAME"

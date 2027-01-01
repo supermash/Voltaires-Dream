@@ -5830,16 +5830,16 @@ guiTypes = {
 			spriteType = "GFX_macro_buildings_category_strip"
 			position = { x = 15 y = 3}
 			frame = 1
-		}		
-		
+		}
+
 		checkboxType = {
-			name = "build_marketplace"
+			name = "build_fair"
 			position = { x = 6 y = 32 }
 			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
 		}
 		
 		instantTextBoxType={
-			name = "marketplace_cost"
+			name = "fair_cost"
 			position = {x = 9 y = 63 }
 			font = "vic_18"
 			borderSize = {x = 0 y = 0}	
@@ -5849,13 +5849,13 @@ guiTypes = {
 		}
 		
 		checkboxType = {
-			name = "build_trade_depot"
+			name = "build_marketplace"
 			position = { x = 58 y = 32 }
 			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
 		}
 		
 		instantTextBoxType={
-			name = "trade_depot_cost"
+			name = "marketplace_cost"
 			position = {x = 61 y = 63 }
 			font = "vic_18"
 			borderSize = {x = 0 y = 0}	
@@ -5865,20 +5865,42 @@ guiTypes = {
 		}
 		
 		iconType = {
-			name = "marketplace_to_trade_depot_arrow"
+			name = "fair_to_marketplace_arrow"
 			position = { x = 50 y = 41 }
 			spriteType = "GFX_building_upgrade_icon"
-		}			
+		}
 		
 		checkboxType = {
-			name = "build_stock_exchange"
+			name = "build_trade_depot"
 			position = { x = 110 y = 32 }
 			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
 		}
 		
 		instantTextBoxType={
+			name = "trade_depot_cost"
+			position = { x = 113 y = 63 }
+			font = "vic_18"
+			borderSize = {x = 0 y = 0}	
+			maxWidth = 128
+			maxHeight = 18
+			text = "2000¤"	
+		}
+		
+		iconType = {
+			name = "marketplace_to_trade_depot_arrow"
+			position = { x = 102 y = 41 }
+			spriteType = "GFX_building_upgrade_icon"
+		}			
+		
+		checkboxType = {
+			name = "build_stock_exchange"
+			position = { x = 162 y = 32 }
+			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+		}
+		
+		instantTextBoxType={
 			name = "stock_exchange_cost"
-			position = {x = 113 y = 63 }
+			position = {x = 165 y = 63 }
 			font = "vic_18"
 			borderSize = {x = 0 y = 0}	
 			maxWidth = 128
@@ -5888,7 +5910,7 @@ guiTypes = {
 		
 		iconType = {
 			name = "trade_depot_to_stock_exchange_arrow"
-			position = { x = 102 y = 41 }
+			position = { x = 154 y = 41 }
 			spriteType = "GFX_building_upgrade_icon"
 		}		
 

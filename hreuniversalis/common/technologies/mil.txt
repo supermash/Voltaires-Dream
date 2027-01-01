@@ -252,7 +252,7 @@ technology = {
 		maritime_trade = 0.5
 		universities = 0.3
 	}
-	
+
 	land_morale 		= 	0.25
 }
 
@@ -282,6 +282,7 @@ technology = {
 	}
 	
 	military_tactics 	= 	0.10
+	fort_15th = yes	
 	enable = pre_western_infantry_2a
 	enable = pre_western_infantry_2b
 	enable = pre_muslim_cavalry_2a
@@ -397,8 +398,8 @@ technology = {
 		chivalry = 0.3
 	}
 	
-	supply_limit 		= 	0.25
-	fort_15th = yes	
+	supply_limit 		= 	0.50 #base 0.25
+	#fort_15th = yes	
 }
 
 technology = {
